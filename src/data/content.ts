@@ -6,7 +6,12 @@ export const content = {
     entry: {
       title: "Choose your experience",
       surf: "Surf",
-      foil: "Foil"
+      foil: "Foil",
+      footer: {
+        about: "About Us",
+        contact: "Contact",
+        social: "Social Media"
+      }
     },
     surf: {
       hero: {
@@ -39,6 +44,10 @@ export const content = {
           { destination: "Local Spots", duration: "Half Day", price: "$100" },
           { destination: "Coastal Expedition", duration: "Full Day", price: "$200" }
         ]
+      },
+      forecast: {
+        title: "Surf Forecast",
+        description: "Current conditions and forecast for Tamarindo."
       }
     },
     foil: {
@@ -77,7 +86,12 @@ export const content = {
     entry: {
       title: "Elige tu experiencia",
       surf: "Surf",
-      foil: "Foil"
+      foil: "Foil",
+      footer: {
+        about: "Quiénes somos",
+        contact: "Contacto",
+        social: "Redes sociales"
+      }
     },
     surf: {
       hero: {
@@ -110,6 +124,10 @@ export const content = {
           { destination: "Spots Locales", duration: "Medio Día", price: "$100" },
           { destination: "Expedición Costera", duration: "Día Completo", price: "$200" }
         ]
+      },
+      forecast: {
+        title: "Pronóstico de Surf",
+        description: "Condiciones actuales y pronóstico para Tamarindo."
       }
     },
     foil: {

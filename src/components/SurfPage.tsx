@@ -1,6 +1,7 @@
 import { ArrowLeft, Instagram, Facebook } from 'lucide-react';
 import { Branch, content, Language } from '../data/content';
 import { motion } from 'motion/react';
+import { SurfForecastWidget } from './SurfForecastWidget';
 
 interface Props {
   language: Language;
@@ -125,8 +126,17 @@ export function SurfPage({ language, setBranch }: Props) {
         </div>
       </section>
 
+      {/* Forecast Section */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.forecast.title}</h2>
+          <p className="text-gray-600 mb-12">{t.forecast.description}</p>
+          <SurfForecastWidget />
+        </div>
+      </section>
+
       {/* Gallery */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
+      <section className="py-20 px-4 max-w-6xl mx-auto bg-gray-50 rounded-3xl mb-20">
         <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">{common.gallery}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {galleryImages.map((src, index) => (
