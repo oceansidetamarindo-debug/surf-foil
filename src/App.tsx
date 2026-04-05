@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Branch, Language } from './data/content';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -12,16 +12,12 @@ export default function App() {
   const [language, setLanguage] = useState<Language>('es');
   const [branch, setBranch] = useState<Branch>(null);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [branch]);
-
   return (
     <div className="font-sans text-gray-900 antialiased selection:bg-blue-200 min-h-screen flex flex-col">
       <Navbar language={language} setLanguage={setLanguage} branch={branch} setBranch={setBranch} />
       
       <main className="flex-grow pt-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           {branch === null && (
             <motion.div
               key="entry"
