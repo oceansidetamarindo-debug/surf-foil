@@ -57,7 +57,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {branch !== null && <Footer language={language} />}
+      <Footer language={language} />
 
       <WhatsAppButton />
     </div>

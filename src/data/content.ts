@@ -49,7 +49,7 @@ export const content = {
         description: "Board rentals — ask us about sizes and availability.",
         items: [
           { type: "Shortboards" },
-          { type: "Funboards" },
+          { type: "Softboards" },
           { type: "Longboards" }
         ]
       },
@@ -103,7 +103,8 @@ export const content = {
       gallery: "Gallery",
       bookNow: "Book Now via WhatsApp",
       back: "Back to Home",
-      followUs: "Follow Us"
+      followUs: "Follow Us",
+      meetInstructor: "Meet your instructor"
     }
   },
   es: {
@@ -153,7 +154,7 @@ export const content = {
         description: "Alquiler de tablas — consultanos medidas y disponibilidad.",
         items: [
           { type: "Shortboards" },
-          { type: "Funboards" },
+          { type: "Softboards" },
           { type: "Longboards" }
         ]
       },
@@ -207,7 +208,8 @@ export const content = {
       gallery: "Galería",
       bookNow: "Reserva por WhatsApp",
       back: "Volver al Inicio",
-      followUs: "Síguenos"
+      followUs: "Síguenos",
+      meetInstructor: "Conoce a tu instructor"
     }
   }
 };
