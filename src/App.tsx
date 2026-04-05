@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Branch, Language } from './data/content';
-import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
 import { EntryScreen } from './components/EntryScreen';
 import { SurfPage } from './components/SurfPage';
 import { FoilPage } from './components/FoilPage';
@@ -12,46 +13,51 @@ export default function App() {
   const [branch, setBranch] = useState<Branch>(null);
 
   return (
-    <div className="font-sans text-gray-900 antialiased selection:bg-blue-200">
-      <LanguageSwitcher language={language} setLanguage={setLanguage} />
+    <div className="font-sans text-gray-900 antialiased selection:bg-blue-200 min-h-screen flex flex-col">
+      <Navbar language={language} setLanguage={setLanguage} branch={branch} setBranch={setBranch} />
       
-      <AnimatePresence mode="wait">
-        {branch === null && (
-          <motion.div
-            key="entry"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <EntryScreen language={language} setBranch={setBranch} />
-          </motion.div>
-        )}
-        
-        {branch === 'surf' && (
-          <motion.div
-            key="surf"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.5 }}
-          >
-            <SurfPage language={language} setBranch={setBranch} />
-          </motion.div>
-        )}
+      <main className="flex-grow pt-16">
+        <AnimatePresence mode="wait">
+          {branch === null && (
+            <motion.div
+              key="entry"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="h-[calc(100vh-4rem)]" // Fill remaining height minus navbar
+            >
+              <EntryScreen language={language} setBranch={setBranch} />
+            </motion.div>
+          )}
+          
+          {branch === 'surf' && (
+            <motion.div
+              key="surf"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SurfPage language={language} />
+            </motion.div>
+          )}
 
-        {branch === 'foil' && (
-          <motion.div
-            key="foil"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.5 }}
-          >
-            <FoilPage language={language} setBranch={setBranch} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {branch === 'foil' && (
+            <motion.div
+              key="foil"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <FoilPage language={language} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+
+      {branch !== null && <Footer language={language} />}
 
       <WhatsAppButton />
     </div>

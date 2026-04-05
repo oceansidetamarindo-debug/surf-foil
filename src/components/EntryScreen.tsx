@@ -10,7 +10,7 @@ export function EntryScreen({ language, setBranch }: Props) {
   const t = content[language].entry;
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col md:flex-row relative overflow-hidden bg-gray-900">
+    <div className="h-full w-full flex flex-col md:flex-row relative overflow-hidden bg-gray-900">
       
       {/* Central Title - Positioned absolutely so it floats over the split */}
       <div className="absolute top-12 md:top-16 left-0 right-0 z-20 flex justify-center pointer-events-none">
@@ -59,7 +59,7 @@ export function EntryScreen({ language, setBranch }: Props) {
         <div className="absolute inset-0 bg-black/50 md:group-hover:bg-black/30 transition-colors duration-500"></div>
         
         {/* Content */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 pb-20 md:pb-6">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
           <h2 className="text-5xl md:text-7xl font-bold text-white tracking-wider drop-shadow-xl transition-transform duration-500 md:group-hover:scale-110 md:group-hover:-translate-y-2">
             {t.foil}
           </h2>
@@ -68,15 +68,6 @@ export function EntryScreen({ language, setBranch }: Props) {
           </span>
         </div>
       </button>
-
-      {/* Fixed Footer */}
-      <footer className="fixed bottom-0 left-0 right-0 z-30 bg-black/60 backdrop-blur-md border-t border-white/10 py-4 px-4">
-        <div className="max-w-4xl mx-auto flex justify-center items-center gap-6 md:gap-12 text-xs md:text-sm font-medium text-gray-300">
-          <a href="#" className="hover:text-white transition-colors">{t.footer.about}</a>
-          <a href="#" className="hover:text-white transition-colors">{t.footer.contact}</a>
-          <a href="#" className="hover:text-white transition-colors">{t.footer.social}</a>
-        </div>
-      </footer>
 
     </div>
   );

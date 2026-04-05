@@ -1,13 +1,11 @@
-import { ArrowLeft, Instagram, Facebook } from 'lucide-react';
-import { Branch, content, Language } from '../data/content';
+import { content, Language } from '../data/content';
 import { motion } from 'motion/react';
 
 interface Props {
   language: Language;
-  setBranch: (branch: Branch) => void;
 }
 
-export function FoilPage({ language, setBranch }: Props) {
+export function FoilPage({ language }: Props) {
   const t = content[language].foil;
   const common = content[language].common;
 
@@ -19,23 +17,12 @@ export function FoilPage({ language, setBranch }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-40 p-4 flex justify-between items-center bg-gradient-to-b from-black/50 to-transparent">
-        <button 
-          onClick={() => setBranch(null)}
-          className="flex items-center gap-2 text-white hover:text-teal-200 transition-colors bg-black/20 px-4 py-2 rounded-full backdrop-blur-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span className="text-sm font-medium">{common.back}</span>
-        </button>
-      </nav>
-
+    <div className="bg-white">
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center">
+      <section className="relative h-[70vh] flex items-center justify-center">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1537519646099-335112f03225?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
         <div className="absolute inset-0 bg-black/40"></div>
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -47,60 +34,100 @@ export function FoilPage({ language, setBranch }: Props) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-gray-200 mb-8 font-light"
+            className="text-xl md:text-2xl text-gray-200 font-light"
           >
             {t.hero.subtitle}
           </motion.p>
-          <motion.a
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            href="https://wa.me/1234567890"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-teal-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-teal-700 transition-colors shadow-lg"
+        </div>
+      </section>
+
+      {/* Instructor Section */}
+      <section className="py-20 px-4 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="aspect-[4/5] rounded-2xl overflow-hidden bg-gray-100 relative"
           >
-            {t.hero.cta}
-          </motion.a>
+            <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-center px-4">
+              [Foto de Thomas en foil - Pendiente]
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{t.instructor.name}</h2>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {t.instructor.badges.map((badge, i) => (
+                <span key={i} className="bg-teal-100 text-teal-800 text-xs font-semibold px-3 py-1 rounded-full">
+                  {badge}
+                </span>
+              ))}
+            </div>
+            <p className="text-lg text-gray-600 leading-relaxed italic border-l-4 border-teal-500 pl-4">
+              "{t.instructor.bio}"
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Intro Section */}
+      <section className="py-12 px-4 bg-teal-50">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-xl text-gray-800 leading-relaxed font-medium">
+            {t.intro}
+          </p>
         </div>
       </section>
 
       {/* Classes Section */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t.classes.title}</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t.classes.description}</p>
-        </div>
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {t.classes.items.map((item, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-shadow"
-            >
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{item.level}</h3>
-              <p className="text-gray-600 mb-6 min-h-[3rem]">{item.desc}</p>
-              <div className="text-2xl font-bold text-teal-600">{item.price}</div>
-            </motion.div>
-          ))}
+      <section className="py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t.classes.title}</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {t.classes.items.map((item, index) => (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-shadow flex flex-col"
+              >
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.type}</h3>
+                <p className="text-gray-600 mb-6 flex-grow">{item.desc}</p>
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {item.badges.map((badge, i) => (
+                    <span key={i} className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Rentals Section */}
       <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.rentals.title}</h2>
-            <p className="text-gray-600">{t.rentals.description}</p>
+            <p className="text-gray-600 mb-4">{t.rentals.description}</p>
+            <div className="bg-blue-50 text-blue-800 p-4 rounded-lg text-sm inline-block">
+              {t.rentals.note}
+            </div>
           </div>
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {t.rentals.items.map((item, index) => (
-              <div key={index} className="flex justify-between items-center bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-                <span className="font-medium text-lg text-gray-900">{item.type}</span>
-                <span className="text-teal-600 font-bold text-xl">{item.price}</span>
+              <div key={index} className="bg-white p-6 rounded-xl border border-gray-100 text-center font-medium text-gray-900 shadow-sm">
+                {item.type}
               </div>
             ))}
           </div>
@@ -124,24 +151,6 @@ export function FoilPage({ language, setBranch }: Props) {
           ))}
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12 px-4">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-gray-400 text-sm">
-            {common.footer}
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-400">{common.followUs}</span>
-            <a href="#" className="text-white hover:text-teal-400 transition-colors">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-white hover:text-teal-400 transition-colors">
-              <Facebook className="w-5 h-5" />
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -3,74 +3,99 @@ export type Branch = 'surf' | 'foil' | null;
 
 export const content = {
   en: {
+    nav: {
+      home: "Home",
+      surf: "Surf",
+      foil: "Foil"
+    },
     entry: {
       title: "Choose your experience",
       surf: "Surf",
-      foil: "Foil",
-      footer: {
-        about: "About Us",
-        contact: "Contact",
-        social: "Social Media"
-      }
+      foil: "Foil"
+    },
+    footer: {
+      aboutTitle: "Surf & Foil Academy",
+      aboutText: "[Short description of the academy. Mission and vision pending client confirmation.]",
+      contactTitle: "Contact",
+      whatsappBtn: "Message us on WhatsApp",
+      socialTitle: "Social Media",
+      copyright: "© 2026 Surf & Foil Academy. All rights reserved."
     },
     surf: {
       hero: {
         title: "Learn from a Champion",
-        subtitle: "Join the Latin American and Costa Rica Surf Champion for an unforgettable experience in the waves.",
-        cta: "Book Your Class"
+        subtitle: "Thomas Pathenay, Latin American and Costa Rican National Champion, takes you from your first wave to high-performance surfing."
+      },
+      instructor: {
+        name: "Thomas Pathenay Olivari",
+        badges: [
+          "U18 CR National Champion",
+          "U18 Latin American Champion",
+          "World Top 13 • 4th South American 2024"
+        ],
+        bio: "With over [X] years surfing the Costa Rican Pacific waves, Thomas brings his competitive experience to every class. His method combines elite technique with the passion of someone who grew up in the ocean."
       },
       classes: {
         title: "Surf Classes",
-        description: "Tailored classes for all levels, from your first wave to advanced maneuvers.",
+        description: "From your first wave to competition maneuvers. Every class, one step closer to the surfer you want to be.",
         items: [
-          { level: "Beginner", desc: "Learn the basics, safety, and catch your first waves.", price: "From $50" },
-          { level: "Intermediate", desc: "Improve your technique, paddling, and turns.", price: "From $60" },
-          { level: "Advanced", desc: "Advanced maneuvers, wave reading, and competition prep.", price: "From $80" }
+          { type: "Private Class", desc: "One class, one instructor, all the attention on you. The fastest way to progress, 100% tailored to your level and goals." },
+          { type: "Semi-Private Class", desc: "Ideal for two people who want to learn together. Same personalized attention, shared between two." },
+          { type: "Group Class", desc: "Learn in a group with other surfers. A great option to meet people and enjoy the water as a team." }
         ]
       },
       rentals: {
         title: "Board Rentals",
-        description: "High-quality boards for every condition and skill level.",
+        description: "Board rentals — ask us about sizes and availability.",
         items: [
-          { type: "Shortboards", price: "$20/day" },
-          { type: "Funboards", price: "$25/day" },
-          { type: "Longboards", price: "$30/day" }
+          { type: "Shortboards" },
+          { type: "Funboards" },
+          { type: "Longboards" }
         ]
       },
       trips: {
         title: "Surf Trips",
-        description: "Explore the best secret spots and world-class waves.",
         items: [
-          { destination: "Local Spots", duration: "Half Day", price: "$100" },
-          { destination: "Coastal Expedition", duration: "Full Day", price: "$200" }
+          { name: "[Spot 1 Name]", desc: "[Spot 1 description pending from client. 2-3 lines.]", image: "https://images.unsplash.com/photo-1414490929659-9a12b7e31907?auto=format&fit=crop&w=800&q=80" },
+          { name: "[Spot 2 Name]", desc: "[Spot 2 description pending from client. 2-3 lines.]", image: "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80" }
         ]
       },
       forecast: {
         title: "Surf Forecast",
-        description: "Current conditions and forecast for Tamarindo."
+        description: "How are the waves? Check real-time surf conditions before your session."
       }
     },
     foil: {
       hero: {
         title: "Fly Over the Water",
-        subtitle: "Experience the ultimate thrill of foil surfing with expert guidance.",
-        cta: "Start Flying"
+        subtitle: "Foil surf lifts you above the water. Literally. By your first lesson, you'll already know what it feels like to fly. No prior experience needed."
       },
+      instructor: {
+        name: "Thomas Pathenay Olivari",
+        badges: [
+          "U18 CR National Champion",
+          "U18 Latin American Champion",
+          "World Top 13 • 4th South American 2024"
+        ],
+        bio: "Thomas doesn't just teach foil: he's with you from the first second you leave the water until you achieve your first flight. A personalized, safe process designed for fast progress."
+      },
+      intro: "Foil surfing is the evolution of traditional surfing. A hydrofoil under the board lifts you above the water and lets you fly over the waves with unmatched smoothness and speed. You don't need prior experience to start: in your first class you'll already feel what it's like to take off.",
       classes: {
         title: "Foil Classes",
-        description: "Master the foil with safe, step-by-step personalized instruction.",
         items: [
-          { level: "Beginner (E-Foil / Tow-in)", desc: "Learn to balance and lift off safely.", price: "From $100" },
-          { level: "Advanced (Surf Foil)", desc: "Catch waves and pump to connect them.", price: "From $120" }
+          { type: "Private Class", desc: "An instructor dedicated exclusively to you. Ideal if it's your first time on a foil or if you want to work on a specific technique.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
+          { type: "Semi-Private Class", desc: "For two people. Same quality of instruction, shared between two.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
+          { type: "Group Class", desc: "Learn foil in a group. A different experience to share with friends or meet people with the same passion.", badges: ["E-Foil", "Tow-in"] }
         ]
       },
       rentals: {
         title: "Foil Rentals",
-        description: "Top-tier foil gear for experienced riders.",
+        description: "KS and top-tier equipment for experienced riders. Ask us about availability and requirements.",
+        note: "Foil rental is available for people with prior foil experience or who have completed at least one introductory class with us.",
         items: [
-          { type: "Complete Setup", price: "$80/day" },
-          { type: "Board Only", price: "$40/day" },
-          { type: "Foil Only", price: "$50/day" }
+          { type: "Complete Setup" },
+          { type: "Board Only" },
+          { type: "Foil Only" }
         ]
       }
     },
@@ -78,79 +103,103 @@ export const content = {
       gallery: "Gallery",
       bookNow: "Book Now via WhatsApp",
       back: "Back to Home",
-      footer: "© 2026 Surf & Foil Academy. All rights reserved.",
       followUs: "Follow Us"
     }
   },
   es: {
+    nav: {
+      home: "Inicio",
+      surf: "Surf",
+      foil: "Foil"
+    },
     entry: {
       title: "Elige tu experiencia",
       surf: "Surf",
-      foil: "Foil",
-      footer: {
-        about: "Quiénes somos",
-        contact: "Contacto",
-        social: "Redes sociales"
-      }
+      foil: "Foil"
+    },
+    footer: {
+      aboutTitle: "Surf & Foil Academy",
+      aboutText: "[Descripción corta de la escuela. Misión y visión pendientes de confirmación por el cliente.]",
+      contactTitle: "Contacto",
+      whatsappBtn: "Escribinos por WhatsApp",
+      socialTitle: "Redes sociales",
+      copyright: "© 2026 Surf & Foil Academy. Todos los derechos reservados."
     },
     surf: {
       hero: {
         title: "Aprende de un Campeón",
-        subtitle: "Únete al Campeón Latinoamericano y de Costa Rica para una experiencia inolvidable en las olas.",
-        cta: "Reserva tu Clase"
+        subtitle: "Thomas Pathenay, Campeón Latinoamericano y Nacional de Costa Rica, te lleva desde tu primera ola hasta maniobras de alto rendimiento."
+      },
+      instructor: {
+        name: "Thomas Pathenay Olivari",
+        badges: [
+          "Campeón Nacional CR Sub-18",
+          "Campeón Latinoamericano Sub-18",
+          "Top 13 del Mundo • 4° Sudamericano 2024"
+        ],
+        bio: "Con más de [X] años surfeando en las olas del Pacífico costarricense, Thomas lleva su experiencia competitiva a cada clase. Su método combina la técnica de élite con la pasión de quien creció en el mar."
       },
       classes: {
         title: "Clases de Surf",
-        description: "Clases adaptadas para todos los niveles, desde tu primera ola hasta maniobras avanzadas.",
+        description: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser.",
         items: [
-          { level: "Principiante", desc: "Aprende lo básico, seguridad y toma tus primeras olas.", price: "Desde $50" },
-          { level: "Intermedio", desc: "Mejora tu técnica, remada y giros.", price: "Desde $60" },
-          { level: "Avanzado", desc: "Maniobras avanzadas, lectura de olas y prep. para competencia.", price: "Desde $80" }
+          { type: "Clase Privada", desc: "Una clase, un instructor, toda la atención para vos. El formato más rápido para progresar, adaptado 100% a tu nivel y objetivos." },
+          { type: "Clase Semi-Privada", desc: "Ideal para dos personas que quieren aprender juntas. Misma atención personalizada, compartida entre dos." },
+          { type: "Clase Compartida", desc: "Aprendé en grupo con otros surfers. Una buena opción para conocer gente y disfrutar el agua en equipo." }
         ]
       },
       rentals: {
         title: "Alquiler de Tablas",
-        description: "Tablas de alta calidad para cada condición y nivel de habilidad.",
+        description: "Alquiler de tablas — consultanos medidas y disponibilidad.",
         items: [
-          { type: "Shortboards", price: "$20/día" },
-          { type: "Funboards", price: "$25/día" },
-          { type: "Longboards", price: "$30/día" }
+          { type: "Shortboards" },
+          { type: "Funboards" },
+          { type: "Longboards" }
         ]
       },
       trips: {
         title: "Surf Trips",
-        description: "Explora los mejores spots secretos y olas de clase mundial.",
         items: [
-          { destination: "Spots Locales", duration: "Medio Día", price: "$100" },
-          { destination: "Expedición Costera", duration: "Día Completo", price: "$200" }
+          { name: "[Nombre del Spot 1]", desc: "[Descripción del spot 1 pendiente del cliente. 2-3 líneas.]", image: "https://images.unsplash.com/photo-1414490929659-9a12b7e31907?auto=format&fit=crop&w=800&q=80" },
+          { name: "[Nombre del Spot 2]", desc: "[Descripción del spot 2 pendiente del cliente. 2-3 líneas.]", image: "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80" }
         ]
       },
       forecast: {
         title: "Pronóstico de Surf",
-        description: "Condiciones actuales y pronóstico para Tamarindo."
+        description: "¿Cómo están las olas? Revisá las condiciones en tiempo real antes de tu clase."
       }
     },
     foil: {
       hero: {
         title: "Vuela Sobre el Agua",
-        subtitle: "Experimenta la máxima emoción del foil surf con guía experta.",
-        cta: "Comienza a Volar"
+        subtitle: "El foil surf te eleva sobre el agua. Literalmente. En tu primera clase ya vas a sentir lo que es despegar. Sin experiencia previa necesaria."
       },
+      instructor: {
+        name: "Thomas Pathenay Olivari",
+        badges: [
+          "Campeón Nacional CR Sub-18",
+          "Campeón Latinoamericano Sub-18",
+          "Top 13 del Mundo • 4° Sudamericano 2024"
+        ],
+        bio: "Thomas no solo enseña foil: te acompaña desde el primer segundo que salís del agua hasta que lográs tu primer vuelo. Un proceso personalizado, seguro y diseñado para que avances rápido."
+      },
+      intro: "El foil surf es la evolución del surf tradicional. Una hidrofóil debajo de la tabla te eleva sobre el agua y te permite volar sobre las olas con una suavidad y velocidad que no se parece a nada. No necesitás experiencia previa para empezar: en tu primera clase ya vas a sentir lo que es despegar.",
       classes: {
         title: "Clases de Foil",
-        description: "Domina el foil con instrucción personalizada, segura y paso a paso.",
         items: [
-          { level: "Principiante (E-Foil / Tow-in)", desc: "Aprende a equilibrarte y despegar con seguridad.", price: "Desde $100" },
-          { level: "Avanzado (Surf Foil)", desc: "Toma olas y bombea para conectarlas.", price: "Desde $120" }
+          { type: "Clase Privada", desc: "Un instructor dedicado exclusivamente a vos. Ideal si es tu primera vez en foil o si querés trabajar una técnica específica.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
+          { type: "Clase Semi-Privada", desc: "Para dos personas. Misma calidad de instrucción, compartida entre dos.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
+          { type: "Clase Compartida", desc: "Aprendé foil en grupo. Una experiencia distinta para vivir con amigos o conocer gente con la misma pasión.", badges: ["E-Foil", "Tow-in"] }
         ]
       },
       rentals: {
         title: "Alquiler de Foil",
-        description: "Equipos de foil de primer nivel para riders experimentados.",
+        description: "Equipos KS y de primera línea para riders con experiencia. Consultanos disponibilidad y requisitos.",
+        note: "El alquiler de foil está disponible para personas con experiencia previa en foil o que hayan completado al menos una clase introductoria con nosotros.",
         items: [
-          { type: "Equipo Completo", price: "$80/día" },
-          { type: "Solo Tabla", price: "$40/día" },
-          { type: "Solo Foil", price: "$50/día" }
+          { type: "Equipo Completo" },
+          { type: "Solo Tabla" },
+          { type: "Solo Foil" }
         ]
       }
     },
@@ -158,7 +207,6 @@ export const content = {
       gallery: "Galería",
       bookNow: "Reserva por WhatsApp",
       back: "Volver al Inicio",
-      footer: "© 2026 Surf & Foil Academy. Todos los derechos reservados.",
       followUs: "Síguenos"
     }
   }
