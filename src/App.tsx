@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Branch, Language } from './data/content';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -11,6 +11,10 @@ import { AnimatePresence, motion } from 'motion/react';
 export default function App() {
   const [language, setLanguage] = useState<Language>('es');
   const [branch, setBranch] = useState<Branch>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [branch]);
 
   return (
     <div className="font-sans text-gray-900 antialiased selection:bg-blue-200 min-h-screen flex flex-col">
