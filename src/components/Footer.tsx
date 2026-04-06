@@ -32,7 +32,7 @@ export function Footer({ language }: Props) {
               allowFullScreen={false} 
               loading="lazy" 
               referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-500"
+              className="absolute inset-0 md:grayscale md:hover:grayscale-0 transition-all duration-500"
               title="Google Maps Location"
             ></iframe>
           </div>

@@ -191,7 +191,7 @@ export function FoilPage({ language }: Props) {
               viewport={{ once: true }}
               className="aspect-square overflow-hidden border border-brand-sand/20"
             >
-              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
+              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
             </motion.div>
           ))}
         </div>

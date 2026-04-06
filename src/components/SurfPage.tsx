@@ -175,7 +175,7 @@ export function SurfPage({ language }: Props) {
                 className="bg-brand-carbon border border-brand-sand/20 overflow-hidden hover:border-brand-wood transition-colors"
               >
                 <div className="aspect-video relative border-b border-brand-sand/20">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" referrerPolicy="no-referrer" />
+                  <img src={item.image} alt={item.name} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 transition-all duration-500" referrerPolicy="no-referrer" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl text-brand-sand mb-2">{item.name}</h3>
@@ -208,7 +208,7 @@ export function SurfPage({ language }: Props) {
               viewport={{ once: true }}
               className="aspect-square overflow-hidden border border-brand-sand/20"
             >
-              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
+              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
             </motion.div>
           ))}
         </div>
