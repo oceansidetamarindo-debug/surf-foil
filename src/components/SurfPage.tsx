@@ -48,16 +48,16 @@ export function SurfPage({ language }: Props) {
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-carbon text-brand-sand">
       {/* Hero Section */}
       <section className="relative h-[70vh] flex items-center justify-center">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
-        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="absolute inset-0 bg-brand-carbon/60"></div>
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight"
+            className="text-5xl md:text-7xl text-brand-sand mb-6"
           >
             {t.hero.title}
           </motion.h1>
@@ -65,7 +65,7 @@ export function SurfPage({ language }: Props) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-gray-200 font-light"
+            className="text-xl md:text-2xl text-brand-sand/80 font-light"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -73,20 +73,26 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Instructor Section */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
+      <section className="py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{common.meetInstructor}</h2>
+          <h2 className="text-3xl md:text-4xl text-brand-sand">{common.meetInstructor}</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="aspect-[3/4] max-w-md mx-auto w-full rounded-2xl overflow-hidden bg-gray-100 relative shadow-lg"
+            className="aspect-[3/4] max-w-md mx-auto w-full overflow-hidden bg-brand-carbon border-4 border-brand-wood relative"
           >
-            <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-center px-4">
-              [Foto vertical de Thomas - Pendiente]
-            </div>
+            <img 
+              src="/thomas-surf.jpg" 
+              alt="Thomas Patenay - Surf Instructor" 
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                // Fallback if image is not uploaded yet
+                (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80";
+              }}
+            />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -94,15 +100,15 @@ export function SurfPage({ language }: Props) {
             viewport={{ once: true }}
             className="flex flex-col justify-center"
           >
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{t.instructor.name}</h3>
+            <h3 className="text-3xl md:text-4xl text-brand-sand mb-6">{t.instructor.name}</h3>
             <div className="flex flex-col items-start gap-3 mb-8">
               {t.instructor.badges.map((badge, i) => (
-                <span key={i} className="bg-blue-100 text-blue-800 text-sm font-semibold px-4 py-2 rounded-full">
+                <span key={i} className="bg-brand-blue/10 text-brand-blue border border-brand-blue/30 text-sm font-bold tracking-wider uppercase px-4 py-2">
                   {badge}
                 </span>
               ))}
             </div>
-            <p className="text-lg text-gray-600 leading-relaxed italic border-l-4 border-blue-500 pl-6 py-2">
+            <p className="text-lg text-brand-sand/80 leading-relaxed italic border-l-4 border-brand-wood pl-6 py-2">
               "{t.instructor.bio}"
             </p>
           </motion.div>
@@ -110,11 +116,11 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Classes Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section className="py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t.classes.title}</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t.classes.description}</p>
+            <h2 className="text-3xl md:text-4xl text-brand-sand mb-4">{t.classes.title}</h2>
+            <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.classes.description}</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {t.classes.items.map((item, index) => (
@@ -124,10 +130,10 @@ export function SurfPage({ language }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-shadow"
+                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors"
               >
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.type}</h3>
-                <p className="text-gray-600">{item.desc}</p>
+                <h3 className="text-xl text-brand-sand mb-3">{item.type}</h3>
+                <p className="text-brand-sand/70">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -135,10 +141,10 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Rentals Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.rentals.title}</h2>
-          <p className="text-gray-600 mb-12">{t.rentals.description}</p>
+          <h2 className="text-3xl text-brand-sand mb-4">{t.rentals.title}</h2>
+          <p className="text-brand-sand/70 mb-12">{t.rentals.description}</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {t.rentals.items.map((item, index) => (
               <motion.div 
@@ -147,12 +153,12 @@ export function SurfPage({ language }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex flex-col items-center justify-center gap-4 group cursor-default"
+                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col items-center justify-center gap-4 group cursor-default"
               >
-                <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 transition-colors">
-                  <BoardIcon type={item.type} className="w-8 h-8 text-blue-500 group-hover:text-blue-600 transition-colors" />
+                <div className="w-16 h-16 border border-brand-sand/20 flex items-center justify-center group-hover:border-brand-wood transition-colors">
+                  <BoardIcon type={item.type} className="w-8 h-8 text-brand-sand group-hover:text-brand-wood transition-colors" />
                 </div>
-                <span className="font-semibold text-lg text-gray-900">{item.type}</span>
+                <span className="font-bold tracking-wider uppercase text-lg text-brand-sand">{item.type}</span>
               </motion.div>
             ))}
           </div>
@@ -160,9 +166,9 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Trips Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section className="py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">{t.trips.title}</h2>
+          <h2 className="text-3xl text-brand-sand mb-12 text-center">{t.trips.title}</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {t.trips.items.map((item, index) => (
               <motion.div 
@@ -170,14 +176,14 @@ export function SurfPage({ language }: Props) {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                className="bg-brand-carbon border border-brand-sand/20 overflow-hidden hover:border-brand-wood transition-colors"
               >
-                <div className="aspect-video relative">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                <div className="aspect-video relative border-b border-brand-sand/20">
+                  <img src={item.image} alt={item.name} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" referrerPolicy="no-referrer" />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{item.name}</h3>
-                  <p className="text-gray-600">{item.desc}</p>
+                  <h3 className="text-xl text-brand-sand mb-2">{item.name}</h3>
+                  <p className="text-brand-sand/70">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -186,17 +192,17 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Forecast Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.forecast.title}</h2>
-          <p className="text-gray-600 mb-12">{t.forecast.description}</p>
+          <h2 className="text-3xl text-brand-sand mb-4">{t.forecast.title}</h2>
+          <p className="text-brand-sand/70 mb-12">{t.forecast.description}</p>
           <SurfForecastWidget />
         </div>
       </section>
 
       {/* Gallery */}
       <section className="py-20 px-4 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">{common.gallery}</h2>
+        <h2 className="text-3xl text-brand-sand mb-12 text-center">{common.gallery}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {galleryImages.map((src, index) => (
             <motion.div 
@@ -204,9 +210,9 @@ export function SurfPage({ language }: Props) {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="aspect-square rounded-xl overflow-hidden"
+              className="aspect-square overflow-hidden border border-brand-sand/20"
             >
-              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" referrerPolicy="no-referrer" />
+              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover grayscale hover:grayscale-0 hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
             </motion.div>
           ))}
         </div>

@@ -13,10 +13,10 @@ export default function App() {
   const [branch, setBranch] = useState<Branch>(null);
 
   return (
-    <div className="font-sans text-gray-900 antialiased selection:bg-blue-200 min-h-screen flex flex-col">
+    <div className="font-sans text-brand-sand bg-brand-carbon selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
       <Navbar language={language} setLanguage={setLanguage} branch={branch} setBranch={setBranch} />
       
-      <main className="flex-grow pt-16">
+      <main className="flex-grow pt-20">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           {branch === null && (
             <motion.div
@@ -25,7 +25,7 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="h-[calc(100vh-4rem)]" // Fill remaining height minus navbar
+              className="h-[calc(100vh-5rem)]" // Fill remaining height minus navbar
             >
               <EntryScreen language={language} setBranch={setBranch} />
             </motion.div>

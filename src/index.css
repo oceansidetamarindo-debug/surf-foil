@@ -1,6 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-carbon: #191A16;
+  --color-brand-wood: #9B6616;
+  --color-brand-teal: #225959;
+  --color-brand-blue: #0662A7;
+  --color-brand-sand: #D6D0C5;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-carbon text-brand-sand antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-wider font-black;
+  }
 }
