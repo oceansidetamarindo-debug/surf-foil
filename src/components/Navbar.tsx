@@ -23,9 +23,6 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
             src="/logo.png" 
             alt="Surf-Foil Logo" 
             className="w-14 h-14 md:w-16 md:h-16 object-contain rounded-full"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://ui-avatars.com/api/?name=SF&background=9B6616&color=191A16&rounded=true";
-            }}
           />
           <span className="hidden sm:block">SURF-FOIL</span>
         </button>

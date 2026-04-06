@@ -88,10 +88,6 @@ export function SurfPage({ language }: Props) {
               src="/thomas-surf.jpg" 
               alt="Thomas Patenay - Surf Instructor" 
               className="w-full h-full object-cover"
-              onError={(e) => {
-                // Fallback if image is not uploaded yet
-                (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80";
-              }}
             />
           </motion.div>
           <motion.div
