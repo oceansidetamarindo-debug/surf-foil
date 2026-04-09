@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Branch, content, Language } from '../data/content';
+import { useSEO } from '../hooks/useSEO';
 
 interface Props {
   language: Language;
@@ -8,6 +9,13 @@ interface Props {
 
 export function EntryScreen({ language, setBranch }: Props) {
   const t = content[language].entry;
+
+  useSEO({
+    title: "Surf & Foil Academy Tamarindo | Clases de Surf y Foil en Costa Rica",
+    description: language === 'es' 
+      ? "Escuela de surf y foil en Tamarindo. Clases personalizadas y grupales con Tomás Pathenay, campeón nacional y latinoamericano. Instalaciones completas en Pangas Restaurant, frente al mar."
+      : "Surf and foil school in Tamarindo, Costa Rica. Private and group lessons with Tomás Pathenay, national and Latin American surf champion. Full beachfront facilities at Pangas Restaurant."
+  });
 
   return (
     <div className="h-full w-full flex flex-col md:flex-row relative overflow-hidden bg-brand-carbon">

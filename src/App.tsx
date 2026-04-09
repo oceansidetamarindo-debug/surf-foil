@@ -5,6 +5,8 @@ import { Footer } from './components/Footer';
 import { EntryScreen } from './components/EntryScreen';
 import { SurfPage } from './components/SurfPage';
 import { FoilPage } from './components/FoilPage';
+import { AboutPage } from './components/AboutPage';
+import { ServicesPage } from './components/ServicesPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -52,6 +54,30 @@ export default function App() {
               transition={{ duration: 0.5 }}
             >
               <FoilPage language={language} />
+            </motion.div>
+          )}
+
+          {branch === 'about' && (
+            <motion.div
+              key="about"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <AboutPage language={language} />
+            </motion.div>
+          )}
+
+          {branch === 'services' && (
+            <motion.div
+              key="services"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <ServicesPage language={language} />
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,12 +1,15 @@
 export type Language = 'es' | 'en';
-export type Branch = 'surf' | 'foil' | null;
+export type Branch = 'surf' | 'foil' | 'about' | 'services' | null;
 
 export const content = {
   en: {
     nav: {
       home: "Home",
       surf: "Surf",
-      foil: "Foil"
+      foil: "Foil",
+      about: "About Us",
+      services: "Other Services",
+      contact: "Contact"
     },
     entry: {
       title: "Choose your experience",
@@ -15,11 +18,34 @@ export const content = {
     },
     footer: {
       aboutTitle: "Surf & Foil Academy",
-      aboutText: "[Short description of the academy. Mission and vision pending client confirmation.]",
+      aboutText: "We bring high-performance training to a close, personalized, and authentic experience. We help surfers and foil riders of all levels progress faster, enjoy the process more, and connect with the ocean — in a unique environment that combines community, passion, and constant evolution.",
       contactTitle: "Contact",
       whatsappBtn: "Message us on WhatsApp",
-      socialTitle: "Social Media",
-      copyright: "© 2026 Surf & Foil Academy. All rights reserved."
+      socialTitle: "Follow Us",
+      copyright: "© 2026 Surf & Foil Academy. All rights reserved.",
+      ctaQuestion: "Surf or foil?",
+      ctaSurf: "SURF",
+      ctaFoil: "FOIL"
+    },
+    about: {
+      title: "About Us",
+      text1: "Surf & Foil Academy is an academy born from a surf family, with the mission of sharing knowledge from a real, close, and constantly evolving perspective. We combine high-performance training with a personalized experience, always maintaining the essence of community, family, and passion for the ocean.",
+      text2: "We aim to accompany surfers and foil riders of all levels in their progress, in a space designed to enjoy, learn, and evolve."
+    },
+    services: {
+      title: "Other Services",
+      items: [
+        { name: "Massages", desc: "Book your massage before or after class. The best way to end a day in the ocean.", price: "Price to be confirmed" },
+        { name: "Nanny", desc: "Professional supervision for kids while adults are in the water. Worry-free.", price: "Price to be confirmed" },
+        { name: "Cocktails & Brunch", desc: "Enjoy a drink or brunch at Pangas Restaurant with an ocean view. The perfect complement.", price: "Price to be confirmed" },
+        { name: "Showers", desc: "Full facilities to shower after your session.", price: "Included in classes" },
+        { name: "Lockers", desc: "Store your belongings safely during the entire class.", price: "Included in classes" },
+        { name: "Beach Club Access", desc: "Access to Puerta de Sal facilities and its beachfront beach club.", price: "Price to be confirmed" }
+      ]
+    },
+    extras: {
+      title: "Customize your experience",
+      button: "Ask us about your custom combo on WhatsApp →"
     },
     surf: {
       hero: {
@@ -29,19 +55,19 @@ export const content = {
       instructor: {
         name: "Thomas Pathenay Olivari",
         badges: [
-          "U18 CR National Champion",
-          "U18 Latin American Champion",
-          "World Top 13 • 4th South American 2024"
+          "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
+          "Latin American Champion Sub-18 · 2024",
+          "Active WSL Competitor (World Surf League) — QS and Pro Junior",
+          "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "With over [X] years surfing the Costa Rican Pacific waves, Thomas brings his competitive experience to every class. His method combines elite technique with the passion of someone who grew up in the ocean."
+        bio: "Tomás Pathenay is 18 years old and already competing at the highest level of professional surfing. Costa Rican National Champion Sub-18 in 2024 and reigning champion in 2026, Latin American Champion, and active WSL competitor — his surfing is more than technique: it's the result of growing up in the water, a family built around the ocean, and years of real work.\n\nThat's exactly what he brings to every lesson: precision, ocean reading, and the ability to see what each student needs to take the next step."
       },
       classes: {
         title: "Surf Classes",
         description: "From your first wave to competition maneuvers. Every class, one step closer to the surfer you want to be.",
         items: [
-          { type: "Private Class", desc: "One class, one instructor, all the attention on you. The fastest way to progress, 100% tailored to your level and goals." },
-          { type: "Semi-Private Class", desc: "Ideal for two people who want to learn together. Same personalized attention, shared between two." },
-          { type: "Group Class", desc: "Learn in a group with other surfers. A great option to meet people and enjoy the water as a team." }
+          { type: "PRIVATE CLASS", subtitle: "1 on 1 · dedicated instructor", price: "$100 per person", desc: "The fastest way to progress, with a 100% personalized approach based on your level and goals.", features: ["2 hours of class", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "100% personalized attention"] },
+          { type: "GROUP CLASS", subtitle: "From 3 people", price: "$85 per person", desc: "Learn in a group and share the process with other surfers. An ideal option to progress together, get motivated and enjoy the water as a team, in a dynamic and fun environment.", features: ["2 hours of class", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "+4 people: an extra instructor is added"] }
         ]
       },
       rentals: {
@@ -53,11 +79,13 @@ export const content = {
           { type: "Longboards" }
         ]
       },
-      trips: {
-        title: "Surf Trips",
+      packages: {
+        title: "More than a lesson — an experience",
+        subtitle: "We design custom packages so your day in the ocean is complete from start to finish.",
         items: [
-          { name: "[Spot 1 Name]", desc: "[Spot 1 description pending from client. 2-3 lines.]", image: "https://images.unsplash.com/photo-1414490929659-9a12b7e31907?auto=format&fit=crop&w=800&q=80" },
-          { name: "[Spot 2 Name]", desc: "[Spot 2 description pending from client. 2-3 lines.]", image: "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80" }
+          { name: "Surf + Puerta de Sal Experience", desc: "Surf class (private or group) + full access to facilities: showers, lockers, bar. Optional massage. Ideal for guests of Puerta de Sal and El Tesoro hotels.", price: "Price to be confirmed" },
+          { name: "Surf & Brunch / Cocktail", desc: "Surf class + brunch or cocktail at Pangas included. The best ending after a wave: a good drink with an ocean view.", price: "Price to be confirmed" },
+          { name: "Full Family", desc: "Class for adults + nanny included while kids are supervised. A worry-free day in the ocean for the whole family.", price: "Price to be confirmed" }
         ]
       },
       forecast: {
@@ -67,35 +95,44 @@ export const content = {
     },
     foil: {
       hero: {
-        title: "Fly Over the Water",
-        subtitle: "Foil surf lifts you above the water. Literally. By your first lesson, you'll already know what it feels like to fly. No prior experience needed."
+        title: "Fly above the water.",
+        subtitle: "Glide over the surface with a unique feeling of lightness and flow, rising above the water."
       },
       instructor: {
         name: "Thomas Pathenay Olivari",
         badges: [
-          "U18 CR National Champion",
-          "U18 Latin American Champion",
-          "World Top 13 • 4th South American 2024"
+          "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
+          "Latin American Champion Sub-18 · 2024",
+          "Active WSL Competitor (World Surf League) — QS and Pro Junior",
+          "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Thomas doesn't just teach foil: he's with you from the first second you leave the water until you achieve your first flight. A personalized, safe process designed for fast progress."
+        bio: "Tomás's technical foundation in high-performance surfing is what makes his foil lessons unique. The balance, water reading, and body control he developed competing in the WSL are exactly the skills needed to master foil — and the same ones he teaches from day one.\n\nYou don't need prior experience. You need the right instructor."
       },
-      intro: "Foil surfing is the evolution of traditional surfing. A hydrofoil under the board lifts you above the water and lets you fly over the waves with unmatched smoothness and speed. You don't need prior experience to start: in your first class you'll already feel what it's like to take off.",
+      intro: "Foil surf invites you to experience a new way of connecting with the ocean, where every movement becomes smooth and continuous. With a progressive and safe approach, you'll be able to feel that sensation of \"flying\" from your very first sessions — no prior experience needed.",
       classes: {
         title: "Foil Classes",
         items: [
-          { type: "Private Class", desc: "An instructor dedicated exclusively to you. Ideal if it's your first time on a foil or if you want to work on a specific technique.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
-          { type: "Semi-Private Class", desc: "For two people. Same quality of instruction, shared between two.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
-          { type: "Group Class", desc: "Learn foil in a group. A different experience to share with friends or meet people with the same passion.", badges: ["E-Foil", "Tow-in"] }
+          { type: "FOIL CLASS", subtitle: "E-Foil · Tow-in · Surf Foil", price: "From $250 per class", features: ["2 hours", "Lycra included", "Helmet included", "Insurance", "Personalized instruction", "No prior experience needed"] },
+          { type: "PACKAGES", subtitle: "More classes, more discount", price: "Discounts available for more classes", desc: "Ask us on WhatsApp to build your custom package.", features: [] }
         ]
       },
       rentals: {
         title: "Foil Rentals",
-        description: "KS and top-tier equipment for experienced riders. Ask us about availability and requirements.",
+        description: "KT equipment rental is available for riders with prior foil experience.",
         note: "Foil rental is available for people with prior foil experience or who have completed at least one introductory class with us.",
         items: [
           { type: "Complete Setup" },
           { type: "Board Only" },
           { type: "Foil Only" }
+        ]
+      },
+      packages: {
+        title: "More than a lesson — an experience",
+        subtitle: "We design custom packages so your day in the ocean is complete from start to finish.",
+        items: [
+          { name: "Foil + Puerta de Sal Experience", desc: "Foil class + full access to facilities. Optional massage. The perfect combination of adrenaline and relaxation.", price: "Price to be confirmed" },
+          { name: "Foil & Brunch / Cocktail", desc: "Foil class + brunch or cocktail at Pangas included. The best ending after a wave: a good drink with an ocean view.", price: "Price to be confirmed" },
+          { name: "Full Family", desc: "Class for adults + nanny included while kids are supervised. A worry-free day in the ocean for the whole family.", price: "Price to be confirmed" }
         ]
       }
     },
@@ -111,7 +148,10 @@ export const content = {
     nav: {
       home: "Inicio",
       surf: "Surf",
-      foil: "Foil"
+      foil: "Foil",
+      about: "Quiénes somos",
+      services: "Otros servicios",
+      contact: "Contacto"
     },
     entry: {
       title: "Elige tu experiencia",
@@ -120,11 +160,34 @@ export const content = {
     },
     footer: {
       aboutTitle: "Surf & Foil Academy",
-      aboutText: "[Descripción corta de la escuela. Misión y visión pendientes de confirmación por el cliente.]",
+      aboutText: "Llevamos el entrenamiento de alto rendimiento a una experiencia cercana, personalizada y auténtica. Ayudamos a surfistas y riders de foil de todos los niveles a progresar más rápido, disfrutar más el proceso y conectar con el mar, en un entorno único que combina comunidad, pasión y evolución constante.",
       contactTitle: "Contacto",
       whatsappBtn: "Escribinos por WhatsApp",
-      socialTitle: "Redes sociales",
-      copyright: "© 2026 Surf & Foil Academy. Todos los derechos reservados."
+      socialTitle: "Seguinos",
+      copyright: "© 2026 Surf & Foil Academy. Todos los derechos reservados.",
+      ctaQuestion: "¿Surfeamos o foil?",
+      ctaSurf: "SURF",
+      ctaFoil: "FOIL"
+    },
+    about: {
+      title: "Quiénes somos",
+      text1: "Surf & Foil Academy es una academia nacida de una familia surfista, con la misión de compartir el conocimiento desde un enfoque real, cercano y en constante evolución. Combinamos entrenamiento de alto rendimiento con una experiencia personalizada, manteniendo siempre la esencia de comunidad, familia y pasión por el mar.",
+      text2: "Buscamos acompañar a surfistas y riders de foil de todos los niveles en su progreso, en un espacio diseñado para disfrutar, aprender y evolucionar."
+    },
+    services: {
+      title: "Otros servicios",
+      items: [
+        { name: "Masajes", desc: "Reservá tu masaje antes o después de la clase. El mejor cierre para un día en el mar.", price: "Precio a confirmar" },
+        { name: "Niñera", desc: "Supervisión profesional para los chicos mientras los adultos están en el agua. Sin preocupaciones.", price: "Precio a confirmar" },
+        { name: "Cocktails & Brunch", desc: "Disfrutá un trago o brunch en Pangas Restaurant con vista al mar. El complemento perfecto.", price: "Precio a confirmar" },
+        { name: "Duchas", desc: "Instalaciones completas para ducharte al terminar tu sesión.", price: "Incluido en clases" },
+        { name: "Lockers", desc: "Guardá tus pertenencias con total seguridad durante toda la clase.", price: "Incluido en clases" },
+        { name: "Acceso Beach Club", desc: "Acceso a las instalaciones de Puerta de Sal y su beach club frente al mar.", price: "Precio a confirmar" }
+      ]
+    },
+    extras: {
+      title: "Personaliza tu experiencia",
+      button: "Consultanos tu combinación por WhatsApp →"
     },
     surf: {
       hero: {
@@ -132,21 +195,21 @@ export const content = {
         subtitle: "Thomas Pathenay, Campeón Latinoamericano y Nacional de Costa Rica, te lleva desde tu primera ola hasta maniobras de alto rendimiento."
       },
       instructor: {
-        name: "Thomas Pathenay Olivari",
+        name: "Tomás Pathenay Olivari",
         badges: [
-          "Campeón Nacional CR Sub-18",
-          "Campeón Latinoamericano Sub-18",
-          "Top 13 del Mundo • 4° Sudamericano 2024"
+          "Campeón Nacional de Costa Rica Sub-18 · 2024 y actual campeón 2026",
+          "Campeón Latinoamericano Sub-18 · 2024",
+          "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
+          "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Con más de [X] años surfeando en las olas del Pacífico costarricense, Thomas lleva su experiencia competitiva a cada clase. Su método combina la técnica de élite con la pasión de quien creció en el mar."
+        bio: "Tomás Pathenay tiene 18 años y ya compite al más alto nivel del surf mundial. Campeón nacional de Costa Rica Sub-18 en 2024 y actual campeón 2026, campeón latinoamericano y competidor activo del WSL — su surf no es solo técnica: es el resultado de crecer en el agua, de una familia que vive el mar y de años de trabajo real.\n\nEso mismo es lo que trae a cada clase: precisión, lectura del océano y la capacidad de ver en cada alumno lo que necesita para dar el siguiente paso."
       },
       classes: {
         title: "Clases de Surf",
         description: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser.",
         items: [
-          { type: "Clase Privada", desc: "Una clase, un instructor, toda la atención para vos. El formato más rápido para progresar, adaptado 100% a tu nivel y objetivos." },
-          { type: "Clase Semi-Privada", desc: "Ideal para dos personas que quieren aprender juntas. Misma atención personalizada, compartida entre dos." },
-          { type: "Clase Compartida", desc: "Aprendé en grupo con otros surfers. Una buena opción para conocer gente y disfrutar el agua en equipo." }
+          { type: "CLASE PERSONALIZADA", subtitle: "1 a 1 · instructor dedicado", price: "$100 por persona", desc: "La forma más rápida de progresar, con un enfoque 100% personalizado según tu nivel y tus objetivos.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "Atención 100% personalizada"] },
+          { type: "CLASE GRUPAL", subtitle: "A partir de 3 personas", price: "$85 por persona", desc: "Aprendé en grupo y compartí el proceso con otros surfers. Una opción ideal para progresar juntos, motivarse y disfrutar el agua en equipo, en un ambiente dinámico y divertido.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "+4 personas: se agrega un instructor"] }
         ]
       },
       rentals: {
@@ -158,11 +221,13 @@ export const content = {
           { type: "Longboards" }
         ]
       },
-      trips: {
-        title: "Surf Trips",
+      packages: {
+        title: "Más que una clase — una experiencia",
+        subtitle: "Diseñamos paquetes a medida para que tu día en el mar sea completo de principio a fin.",
         items: [
-          { name: "[Nombre del Spot 1]", desc: "[Descripción del spot 1 pendiente del cliente. 2-3 líneas.]", image: "https://images.unsplash.com/photo-1414490929659-9a12b7e31907?auto=format&fit=crop&w=800&q=80" },
-          { name: "[Nombre del Spot 2]", desc: "[Descripción del spot 2 pendiente del cliente. 2-3 líneas.]", image: "https://images.unsplash.com/photo-1526342122811-2a9c8512023d?auto=format&fit=crop&w=800&q=80" }
+          { name: "Surf + Experiencia Puerta de Sal", desc: "Clase de surf (personalizada o grupal) + acceso completo a las instalaciones: duchas, lockers, bar. Masaje opcional. Ideal para huéspedes de los hoteles Puerta de Sal y El Tesoro.", price: "Precio a confirmar con el cliente" },
+          { name: "Surf & Brunch / Cóctel", desc: "Clase de surf o foil + brunch o cóctel en Pangas incluido. El mejor cierre después de una ola: un buen trago con vista al mar.", price: "Precio a confirmar con el cliente" },
+          { name: "Familia Completa", desc: "Clase para adultos + niñera incluida mientras los chicos están supervisados. Un día en el mar sin preocupaciones para toda la familia.", price: "Precio a confirmar con el cliente" }
         ]
       },
       forecast: {
@@ -172,35 +237,44 @@ export const content = {
     },
     foil: {
       hero: {
-        title: "Vuela Sobre el Agua",
-        subtitle: "El foil surf te eleva sobre el agua. Literalmente. En tu primera clase ya vas a sentir lo que es despegar. Sin experiencia previa necesaria."
+        title: "Vuela sobre el agua.",
+        subtitle: "Deslizate sobre el agua con una sensación de ligereza y fluidez única, elevándote por encima de la superficie."
       },
       instructor: {
-        name: "Thomas Pathenay Olivari",
+        name: "Tomás Pathenay Olivari",
         badges: [
-          "Campeón Nacional CR Sub-18",
-          "Campeón Latinoamericano Sub-18",
-          "Top 13 del Mundo • 4° Sudamericano 2024"
+          "Campeón Nacional de Costa Rica Sub-18 · 2024 y actual campeón 2026",
+          "Campeón Latinoamericano Sub-18 · 2024",
+          "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
+          "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Thomas no solo enseña foil: te acompaña desde el primer segundo que salís del agua hasta que lográs tu primer vuelo. Un proceso personalizado, seguro y diseñado para que avances rápido."
+        bio: "La base técnica de Tomás en surf de alto rendimiento es lo que hace únicas sus clases de foil. El equilibrio, la lectura del agua y el control corporal que desarrolló compitiendo en el WSL son exactamente las habilidades que se necesitan para dominar el foil — y las mismas que enseña desde el primer día.\n\nNo necesitás experiencia previa. Necesitás el instructor correcto."
       },
-      intro: "El foil surf es la evolución del surf tradicional. Una hidrofóil debajo de la tabla te eleva sobre el agua y te permite volar sobre las olas con una suavidad y velocidad que no se parece a nada. No necesitás experiencia previa para empezar: en tu primera clase ya vas a sentir lo que es despegar.",
+      intro: "El foil surf te invita a experimentar una nueva forma de conexión con el mar, donde cada movimiento se vuelve suave y continuo. Con un enfoque progresivo y seguro, vas a poder sentir esa sensación de \"volar\" desde tus primeras sesiones, sin necesidad de experiencia previa.",
       classes: {
-        title: "Clases de Foil",
+        title: "Tarjetas de foil — precio y qué incluye",
         items: [
-          { type: "Clase Privada", desc: "Un instructor dedicado exclusivamente a vos. Ideal si es tu primera vez en foil o si querés trabajar una técnica específica.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
-          { type: "Clase Semi-Privada", desc: "Para dos personas. Misma calidad de instrucción, compartida entre dos.", badges: ["E-Foil", "Tow-in", "Surf Foil"] },
-          { type: "Clase Compartida", desc: "Aprendé foil en grupo. Una experiencia distinta para vivir con amigos o conocer gente con la misma pasión.", badges: ["E-Foil", "Tow-in"] }
+          { type: "CLASE DE FOIL", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Desde $250 por clase", features: ["2 horas", "Lycra incluida", "Casco incluido", "Seguro", "Instrucción personalizada", "Sin experiencia previa necesaria"] },
+          { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Descuentos disponibles por más clases", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
         ]
       },
       rentals: {
-        title: "Alquiler de Foil",
-        description: "Equipos KS y de primera línea para riders con experiencia. Consultanos disponibilidad y requisitos.",
+        title: "Alquiler de equipo KT",
+        description: "El alquiler de equipo KT está disponible para riders con experiencia previa en foil.",
         note: "El alquiler de foil está disponible para personas con experiencia previa en foil o que hayan completado al menos una clase introductoria con nosotros.",
         items: [
           { type: "Equipo Completo" },
           { type: "Solo Tabla" },
           { type: "Solo Foil" }
+        ]
+      },
+      packages: {
+        title: "Más que una clase — una experiencia",
+        subtitle: "Diseñamos paquetes a medida para que tu día en el mar sea completo de principio a fin.",
+        items: [
+          { name: "Foil + Experiencia Puerta de Sal", desc: "Clase de foil + acceso completo a las instalaciones. Masaje opcional. La combinación perfecta de adrenalina y relax.", price: "Precio a confirmar con el cliente" },
+          { name: "Foil & Brunch / Cóctel", desc: "Clase de foil + brunch o cóctel en Pangas incluido. El mejor cierre después de una ola: un buen trago con vista al mar.", price: "Precio a confirmar con el cliente" },
+          { name: "Familia Completa", desc: "Clase para adultos + niñera incluida mientras los chicos están supervisados. Un día en el mar sin preocupaciones para toda la familia.", price: "Precio a confirmar con el cliente" }
         ]
       }
     },
