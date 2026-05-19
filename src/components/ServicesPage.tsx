@@ -49,18 +49,18 @@ export function ServicesPage({ language }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group relative min-h-[320px] overflow-hidden bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col h-full"
+                className="group relative min-h-[340px] overflow-hidden bg-brand-carbon p-8 border border-brand-sand/25 hover:border-brand-wood transition-colors flex flex-col h-full"
               >
                 <img
                   src={image}
                   alt=""
                   aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover opacity-25 transition-all duration-500 group-hover:scale-105 group-hover:opacity-35"
+                  className="absolute inset-0 w-full h-full object-cover opacity-60 transition-all duration-500 group-hover:scale-105 group-hover:opacity-75"
                 />
-                <div className="absolute inset-0 bg-brand-carbon/70"></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/60 to-brand-carbon/30"></div>
+                <div className="absolute inset-0 bg-brand-carbon/35"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/55 to-brand-carbon/10"></div>
 
-                <div className="relative z-10 w-12 h-12 bg-brand-carbon/40 border border-brand-sand/20 flex items-center justify-center mb-6 backdrop-blur-sm">
+                <div className="relative z-10 w-12 h-12 bg-brand-carbon/55 border border-brand-sand/25 flex items-center justify-center mb-6 backdrop-blur-sm">
                   <Icon className="w-6 h-6 text-brand-wood" />
                 </div>
                 <h3 className="relative z-10 text-2xl font-bold tracking-wider uppercase text-brand-sand mb-4">{item.name}</h3>
