@@ -26,6 +26,14 @@ export function ExtrasSection({ language }: Props) {
   };
 
   const icons = [Flower2, Baby, Martini, Droplets, Lock, Umbrella];
+  const serviceImages = [
+    "/masajes.jpg",
+    "/ni%C3%B1era.jpg",
+    "/gallery%203.jpg",
+    "/duchas.jpg",
+    "/lockers.jpg",
+    "/beachacces.jpg"
+  ];
 
   return (
     <section className="py-20 px-4 border-b border-brand-sand/10">
@@ -38,19 +46,33 @@ export function ExtrasSection({ language }: Props) {
           {services.map((item, index) => {
             const isSelected = selectedExtras.includes(index);
             const Icon = icons[index];
+            const image = serviceImages[index];
             return (
               <motion.button
                 key={index}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => toggleExtra(index)}
-                className={`text-left p-6 border transition-all duration-300 flex flex-col h-full ${
+                className={`group relative min-h-[260px] overflow-hidden text-left p-6 border transition-all duration-300 flex flex-col h-full ${
                   isSelected 
-                    ? 'bg-brand-wood/10 border-brand-wood' 
-                    : 'bg-brand-carbon border-brand-sand/20 hover:border-brand-sand/50'
+                    ? 'bg-brand-carbon border-brand-wood' 
+                    : 'bg-brand-carbon border-brand-sand/25 hover:border-brand-sand/60'
                 }`}
               >
-                <div className="flex justify-between items-start mb-4">
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden="true"
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
+                    isSelected ? 'opacity-75' : 'opacity-55 group-hover:opacity-70'
+                  }`}
+                />
+                <div className={`absolute inset-0 transition-colors ${
+                  isSelected ? 'bg-brand-carbon/25' : 'bg-brand-carbon/35'
+                }`}></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/60 to-brand-carbon/10"></div>
+
+                <div className="relative z-10 flex justify-between items-start mb-4">
                   <div className="flex flex-col gap-3">
                     <Icon className={`w-6 h-6 ${isSelected ? 'text-brand-wood' : 'text-brand-sand/70'}`} />
                     <h3 className={`text-lg font-bold tracking-wider uppercase ${isSelected ? 'text-brand-wood' : 'text-brand-sand'}`}>
@@ -67,8 +89,8 @@ export function ExtrasSection({ language }: Props) {
                     )}
                   </div>
                 </div>
-                <p className="text-brand-sand/70 text-sm mb-4 flex-grow">{item.desc}</p>
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-sand/50">
+                <p className="relative z-10 text-brand-sand/80 text-sm mb-4 flex-grow">{item.desc}</p>
+                <span className="relative z-10 text-xs font-bold uppercase tracking-wider text-brand-sand/60">
                   {item.price}
                 </span>
               </motion.button>
