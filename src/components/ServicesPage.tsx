@@ -11,13 +11,21 @@ export function ServicesPage({ language }: Props) {
   const t = content[language].services;
 
   useSEO({
-    title: "Otros Servicios | Surf & Foil Academy Tamarindo",
+    title: "Otros Servicios | Ocean Side Tamarindo",
     description: language === 'es'
       ? "Descubre otros servicios como masajes, niñera, cocktails y brunch en Pangas Restaurant."
       : "Discover other services like massages, nanny, cocktails and brunch at Pangas Restaurant."
   });
 
   const icons = [Flower2, Baby, Martini, Droplets, Lock, Umbrella];
+  const serviceImages = [
+    "/masajes.jpg",
+    "/ni%C3%B1era.jpg",
+    "/gallery%203.jpg",
+    "/duchas.jpg",
+    "/lockers.jpg",
+    "/beachacces.jpg"
+  ];
 
   return (
     <div className="bg-brand-carbon text-brand-sand min-h-screen py-20 px-4">
@@ -33,6 +41,7 @@ export function ServicesPage({ language }: Props) {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {t.items.map((item, index) => {
             const Icon = icons[index];
+            const image = serviceImages[index];
             return (
               <motion.div 
                 key={index}
@@ -40,14 +49,23 @@ export function ServicesPage({ language }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col h-full"
+                className="group relative min-h-[320px] overflow-hidden bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col h-full"
               >
-                <div className="w-12 h-12 bg-brand-sand/5 border border-brand-sand/10 flex items-center justify-center mb-6">
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover opacity-25 transition-all duration-500 group-hover:scale-105 group-hover:opacity-35"
+                />
+                <div className="absolute inset-0 bg-brand-carbon/70"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/60 to-brand-carbon/30"></div>
+
+                <div className="relative z-10 w-12 h-12 bg-brand-carbon/40 border border-brand-sand/20 flex items-center justify-center mb-6 backdrop-blur-sm">
                   <Icon className="w-6 h-6 text-brand-wood" />
                 </div>
-                <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-4">{item.name}</h3>
-                <p className="text-brand-sand/70 mb-8 flex-grow leading-relaxed">{item.desc}</p>
-                <div className="mt-auto pt-4 border-t border-brand-sand/10">
+                <h3 className="relative z-10 text-2xl font-bold tracking-wider uppercase text-brand-sand mb-4">{item.name}</h3>
+                <p className="relative z-10 text-brand-sand/80 mb-8 flex-grow leading-relaxed">{item.desc}</p>
+                <div className="relative z-10 mt-auto pt-4 border-t border-brand-sand/20">
                   <span className="text-brand-wood font-bold tracking-wider uppercase text-sm">
                     {item.price}
                   </span>

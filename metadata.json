@@ -1,5 +1,8 @@
 {
-  "name": "Surf & Foil Academy",
-  "description": "Bilingual landing page for a Surf and Foil academy featuring a Latin American champion instructor.",
-  "requestFramePermissions": []
+  "name": "Ocean Side",
+  "description": "Bilingual landing page for Ocean Side a Surf and Foil academy featuring a Latin American champion instructor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

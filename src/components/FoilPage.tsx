@@ -42,6 +42,7 @@ function FoilIcon({ type, className = "" }: { type: string, className?: string }
 export function FoilPage({ language }: Props) {
   const t = content[language].foil;
   const common = content[language].common;
+  const seo = content[language].seo.alt;
 
   useSEO({
     title: "Clases de Foil en Tamarindo | Foil & E-Foil Lessons Costa Rica",
@@ -51,17 +52,21 @@ export function FoilPage({ language }: Props) {
   });
 
   const galleryImages = [
-    "https://images.unsplash.com/photo-1537519646099-335112f03225?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1627844642677-8b3482129188?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1515404929826-76fff9fef6fe?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=800&q=80"
+    { src: "/gallery%201.jpeg", alt: seo.equipment },
+    { src: "/gallery%202.jpg", alt: seo.classes },
+    { src: "/gallery%203.jpg", alt: seo.facilities },
+    { src: "/gallery%204.jpg", alt: seo.heroFoil }
   ];
 
   return (
     <div className="bg-brand-carbon text-brand-sand">
       {/* Hero Section */}
       <section className="relative h-[70vh] flex items-center justify-center">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1537519646099-335112f03225?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+        <img 
+          src="/foilhome.jpg" 
+          alt={seo.heroFoil} 
+          className="absolute inset-0 w-full h-full object-cover" 
+        />
         <div className="absolute inset-0 bg-brand-carbon/60"></div>
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.h1 
@@ -94,9 +99,11 @@ export function FoilPage({ language }: Props) {
             viewport={{ once: true }}
             className="aspect-[3/4] max-w-md mx-auto w-full overflow-hidden bg-brand-carbon border-4 border-brand-wood relative"
           >
-            <div className="absolute inset-0 flex items-center justify-center text-brand-sand/50 text-center px-4">
-              [Foto vertical de Thomas en foil - Pendiente]
-            </div>
+            <img 
+              src="/instructor.jpg" 
+              alt={seo.instructor} 
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" 
+            />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -240,7 +247,7 @@ export function FoilPage({ language }: Props) {
       <section className="py-20 px-4 max-w-6xl mx-auto">
         <h2 className="text-3xl text-brand-sand mb-12 text-center font-display uppercase tracking-widest font-black">{common.gallery}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {galleryImages.map((src, index) => (
+          {galleryImages.map((img, index) => (
             <motion.div 
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
@@ -248,7 +255,7 @@ export function FoilPage({ language }: Props) {
               viewport={{ once: true }}
               className="aspect-square overflow-hidden border border-brand-sand/20"
             >
-              <img src={src} alt={`Gallery image ${index + 1}`} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
+              <img src={img.src} alt={img.alt} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
             </motion.div>
           ))}
         </div>

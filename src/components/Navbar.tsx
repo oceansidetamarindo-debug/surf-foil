@@ -43,10 +43,10 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
         >
           <img 
             src="/logo.png" 
-            alt="Surf-Foil Logo" 
+            alt={content[language].seo.alt.logo} 
             className="w-14 h-14 md:w-16 md:h-16 object-contain rounded-full"
           />
-          <span className="hidden sm:block">SURF-FOIL</span>
+          <span className="hidden sm:block">OCEAN SIDE</span>
         </button>
 
         {/* Desktop Navigation Links */}

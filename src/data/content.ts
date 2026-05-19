@@ -17,19 +17,19 @@ export const content = {
       foil: "Foil"
     },
     footer: {
-      aboutTitle: "Surf & Foil Academy",
+      aboutTitle: "Ocean Side",
       aboutText: "We bring high-performance training to a close, personalized, and authentic experience. We help surfers and foil riders of all levels progress faster, enjoy the process more, and connect with the ocean — in a unique environment that combines community, passion, and constant evolution.",
       contactTitle: "Contact",
       whatsappBtn: "Message us on WhatsApp",
       socialTitle: "Follow Us",
-      copyright: "© 2026 Surf & Foil Academy. All rights reserved.",
+      copyright: "© 2026 Ocean Side. All rights reserved.",
       ctaQuestion: "Surf or foil?",
       ctaSurf: "SURF",
       ctaFoil: "FOIL"
     },
     about: {
       title: "About Us",
-      text1: "Surf & Foil Academy is an academy born from a surf family, with the mission of sharing knowledge from a real, close, and constantly evolving perspective. We combine high-performance training with a personalized experience, always maintaining the essence of community, family, and passion for the ocean.",
+      text1: "Ocean Side is an academy born from a surf family, with the mission of sharing knowledge from a real, close, and constantly evolving perspective. We combine high-performance training with a personalized experience, always maintaining the essence of community, family, and passion for the ocean.",
       text2: "We aim to accompany surfers and foil riders of all levels in their progress, in a space designed to enjoy, learn, and evolve."
     },
     services: {
@@ -142,6 +142,17 @@ export const content = {
       back: "Back to Home",
       followUs: "Follow Us",
       meetInstructor: "Meet your instructor"
+    },
+    seo: {
+      alt: {
+        heroSurf: "Tomás Pathenay surfing in Tamarindo Costa Rica",
+        heroFoil: "Foil surf lesson in Tamarindo with professional instructor",
+        classes: "Private surf lessons Tamarindo beach Guanacaste",
+        instructor: "Tomás Pathenay Costa Rica national surf champion WSL instructor",
+        equipment: "KT foil equipment surf foil lessons Tamarindo",
+        facilities: "Ocean Side Surf school Pangas Restaurant Tamarindo showers lockers",
+        logo: "Ocean Side Tamarindo Costa Rica"
+      }
     }
   },
   es: {
@@ -159,19 +170,19 @@ export const content = {
       foil: "Foil"
     },
     footer: {
-      aboutTitle: "Surf & Foil Academy",
+      aboutTitle: "Ocean Side",
       aboutText: "Llevamos el entrenamiento de alto rendimiento a una experiencia cercana, personalizada y auténtica. Ayudamos a surfistas y riders de foil de todos los niveles a progresar más rápido, disfrutar más el proceso y conectar con el mar, en un entorno único que combina comunidad, pasión y evolución constante.",
       contactTitle: "Contacto",
       whatsappBtn: "Escribinos por WhatsApp",
       socialTitle: "Seguinos",
-      copyright: "© 2026 Surf & Foil Academy. Todos los derechos reservados.",
+      copyright: "© 2026 Ocean Side. Todos los derechos reservados.",
       ctaQuestion: "¿Surfeamos o foil?",
       ctaSurf: "SURF",
       ctaFoil: "FOIL"
     },
     about: {
       title: "Quiénes somos",
-      text1: "Surf & Foil Academy es una academia nacida de una familia surfista, con la misión de compartir el conocimiento desde un enfoque real, cercano y en constante evolución. Combinamos entrenamiento de alto rendimiento con una experiencia personalizada, manteniendo siempre la esencia de comunidad, familia y pasión por el mar.",
+      text1: "Ocean Side es una academia nacida de una familia surfista, con la misión de compartir el conocimiento desde un enfoque real, cercano y en constante evolución. Combinamos entrenamiento de alto rendimiento con una experiencia personalizada, manteniendo siempre la esencia de comunidad, familia y pasión por el mar.",
       text2: "Buscamos acompañar a surfistas y riders de foil de todos los niveles en su progreso, en un espacio diseñado para disfrutar, aprender y evolucionar."
     },
     services: {
@@ -284,6 +295,17 @@ export const content = {
       back: "Volver al Inicio",
       followUs: "Síguenos",
       meetInstructor: "Conoce a tu instructor"
+    },
+    seo: {
+      alt: {
+        heroSurf: "Tomás Pathenay surfeando en Tamarindo Costa Rica",
+        heroFoil: "Clase de foil surf en Tamarindo instructor profesional",
+        classes: "Clases de surf privadas en playa Tamarindo Guanacaste",
+        instructor: "Tomás Pathenay campeón nacional surf Costa Rica instructor WSL",
+        equipment: "Equipos foil KT clases Tamarindo Costa Rica",
+        facilities: "Ocean Side Escuela surf Pangas Restaurant Tamarindo duchas lockers",
+        logo: "Ocean Side Tamarindo Costa Rica"
+      }
     }
   }
 };

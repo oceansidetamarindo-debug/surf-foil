@@ -10,10 +10,10 @@ export function AboutPage({ language }: Props) {
   const t = content[language].about;
 
   useSEO({
-    title: "Quiénes Somos | Surf & Foil Academy Tamarindo",
+    title: "Quiénes Somos | Ocean Side Tamarindo",
     description: language === 'es'
-      ? "Conoce a Surf & Foil Academy, una academia nacida de una familia surfista en Tamarindo, Costa Rica."
-      : "Meet Surf & Foil Academy, an academy born from a surf family in Tamarindo, Costa Rica."
+      ? "Conoce a Ocean Side, una academia nacida de una familia surfista en Tamarindo, Costa Rica."
+      : "Meet Ocean Side, an academy born from a surf family in Tamarindo, Costa Rica."
   });
 
   return (

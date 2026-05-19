@@ -11,7 +11,7 @@ export function EntryScreen({ language, setBranch }: Props) {
   const t = content[language].entry;
 
   useSEO({
-    title: "Surf & Foil Academy Tamarindo | Clases de Surf y Foil en Costa Rica",
+    title: "Ocean Side Tamarindo | Clases de Surf y Foil en Costa Rica",
     description: language === 'es' 
       ? "Escuela de surf y foil en Tamarindo. Clases personalizadas y grupales con Tomás Pathenay, campeón nacional y latinoamericano. Instalaciones completas en Pangas Restaurant, frente al mar."
       : "Surf and foil school in Tamarindo, Costa Rica. Private and group lessons with Tomás Pathenay, national and Latin American surf champion. Full beachfront facilities at Pangas Restaurant."
@@ -38,7 +38,11 @@ export function EntryScreen({ language, setBranch }: Props) {
         aria-label="Select Surf"
       >
         {/* Background Image */}
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center transition-transform duration-1000 md:group-hover:scale-105"></div>
+        <img 
+          src="/surfhome.jpeg" 
+          alt={content[language].seo.alt.heroSurf}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 md:group-hover:scale-105" 
+        />
         
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-brand-carbon/60 md:group-hover:bg-brand-carbon/40 transition-colors duration-500"></div>
@@ -61,7 +65,11 @@ export function EntryScreen({ language, setBranch }: Props) {
         aria-label="Select Foil"
       >
         {/* Background Image */}
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1537519646099-335112f03225?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center transition-transform duration-1000 md:group-hover:scale-105"></div>
+        <img 
+          src="/foilhome.jpg" 
+          alt={content[language].seo.alt.heroFoil}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 md:group-hover:scale-105" 
+        />
         
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-brand-carbon/60 md:group-hover:bg-brand-carbon/40 transition-colors duration-500"></div>
