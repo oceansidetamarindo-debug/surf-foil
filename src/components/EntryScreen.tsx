@@ -21,11 +21,11 @@ export function EntryScreen({ language, setBranch }: Props) {
     <div className="h-full w-full flex flex-col md:flex-row relative overflow-hidden bg-brand-carbon">
       
       {/* Central Title - Positioned absolutely so it floats over the split */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center pointer-events-none px-3 sm:px-5">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 md:top-auto md:bottom-10 md:translate-y-0 z-20 flex justify-center pointer-events-none px-3 sm:px-5">
         <motion.h1 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="w-fit max-w-[min(92vw,44rem)] bg-brand-carbon/90 backdrop-blur-md border border-brand-sand/20 shadow-2xl px-4 py-3 sm:px-6 sm:py-4 text-center font-display font-black text-brand-sand text-[clamp(1rem,4.8vw,2.25rem)] leading-tight tracking-[0.14em] sm:tracking-widest uppercase text-balance"
+          className="w-fit max-w-[min(88vw,34rem)] bg-brand-carbon/90 backdrop-blur-md border border-brand-sand/20 shadow-2xl px-4 py-3 md:px-5 md:py-3 text-center font-display font-black text-brand-sand text-[clamp(0.9rem,3.6vw,1.6rem)] md:text-[1.35rem] leading-tight tracking-[0.12em] sm:tracking-[0.16em] uppercase text-balance"
         >
           {t.title}
         </motion.h1>
