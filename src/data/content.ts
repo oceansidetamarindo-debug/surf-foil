@@ -50,10 +50,10 @@ export const content = {
     surf: {
       hero: {
         title: "Learn from a Champion",
-        subtitle: "Thomas Pathenay, Latin American and Costa Rican National Champion, takes you from your first wave to high-performance surfing."
+        subtitle: "Tomás Pathenay, Latin American and Costa Rican National Champion, takes you from your first wave to high-performance surfing."
       },
       instructor: {
-        name: "Thomas Pathenay Olivari",
+        name: "Tomás Pathenay Olivari",
         badges: [
           "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
           "Latin American Champion Sub-18 · 2024",
@@ -99,7 +99,7 @@ export const content = {
         subtitle: "Glide over the surface with a unique feeling of lightness and flow, rising above the water."
       },
       instructor: {
-        name: "Thomas Pathenay Olivari",
+        name: "Tomás Pathenay Olivari",
         badges: [
           "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
           "Latin American Champion Sub-18 · 2024",
@@ -203,7 +203,7 @@ export const content = {
     surf: {
       hero: {
         title: "Aprende de un Campeón",
-        subtitle: "Thomas Pathenay, Campeón Latinoamericano y Nacional de Costa Rica, te lleva desde tu primera ola hasta maniobras de alto rendimiento."
+        subtitle: "Tomás Pathenay, Campeón Latinoamericano y Nacional de Costa Rica, te lleva desde tu primera ola hasta maniobras de alto rendimiento."
       },
       instructor: {
         name: "Tomás Pathenay Olivari",

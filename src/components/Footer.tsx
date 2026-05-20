@@ -1,11 +1,12 @@
-import { Instagram, MapPin } from 'lucide-react';
-import { content, Language } from '../data/content';
+import { Instagram } from 'lucide-react';
+import { Branch, content, Language } from '../data/content';
 
 interface Props {
   language: Language;
+  setBranch: (branch: Branch) => void;
 }
 
-export function Footer({ language }: Props) {
+export function Footer({ language, setBranch }: Props) {
   const t = content[language].footer;
 
   return (
@@ -23,12 +24,12 @@ export function Footer({ language }: Props) {
           <div className="mt-8">
             <p className="text-sm uppercase tracking-widest font-bold text-brand-sand mb-4">{t.ctaQuestion}</p>
             <div className="flex gap-4">
-              <a href="/?branch=surf" className="border border-brand-sand/20 hover:border-brand-wood text-brand-sand hover:text-brand-wood px-6 py-2 text-sm font-bold tracking-wider uppercase transition-colors">
+              <button onClick={() => setBranch('surf')} className="border border-brand-sand/20 hover:border-brand-wood text-brand-sand hover:text-brand-wood px-6 py-2 text-sm font-bold tracking-wider uppercase transition-colors">
                 {t.ctaSurf}
-              </a>
-              <a href="/?branch=foil" className="border border-brand-sand/20 hover:border-brand-teal text-brand-sand hover:text-brand-teal px-6 py-2 text-sm font-bold tracking-wider uppercase transition-colors">
+              </button>
+              <button onClick={() => setBranch('foil')} className="border border-brand-sand/20 hover:border-brand-teal text-brand-sand hover:text-brand-teal px-6 py-2 text-sm font-bold tracking-wider uppercase transition-colors">
                 {t.ctaFoil}
-              </a>
+              </button>
             </div>
           </div>
         </div>

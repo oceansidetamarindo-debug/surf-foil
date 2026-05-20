@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ExtrasSection } from './ExtrasSection';
 import { Trophy } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { GalleryLightbox } from './GalleryLightbox';
 
 interface Props {
   language: Language;
@@ -61,7 +62,7 @@ export function FoilPage({ language }: Props) {
   return (
     <div className="bg-brand-carbon text-brand-sand">
       {/* Hero Section */}
-      <section className="relative h-[70vh] flex items-center justify-center">
+      <section className="relative min-h-[520px] h-[68vh] flex items-center justify-center">
         <img 
           src="/foilhome.jpg" 
           alt={seo.heroFoil} 
@@ -72,7 +73,7 @@ export function FoilPage({ language }: Props) {
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl text-brand-sand mb-6 font-display font-black tracking-widest uppercase"
+            className="text-[clamp(2.35rem,10vw,4.5rem)] text-brand-sand mb-6 font-display font-black tracking-wider sm:tracking-widest uppercase"
           >
             {t.hero.title}
           </motion.h1>
@@ -80,7 +81,7 @@ export function FoilPage({ language }: Props) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-brand-sand/80 font-light"
+            className="text-lg md:text-2xl text-brand-sand/80 font-light"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -88,9 +89,9 @@ export function FoilPage({ language }: Props) {
       </section>
 
       {/* Instructor Section */}
-      <section className="py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl text-brand-sand font-display uppercase tracking-widest font-black">{common.meetInstructor}</h2>
+          <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand font-display uppercase tracking-wider sm:tracking-widest font-black">{common.meetInstructor}</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
@@ -132,19 +133,19 @@ export function FoilPage({ language }: Props) {
       </section>
 
       {/* Intro Section */}
-      <section className="py-12 px-4 bg-brand-teal/10 border-b border-brand-sand/10">
+      <section className="py-10 md:py-12 px-4 bg-brand-teal/10 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xl text-brand-sand leading-relaxed font-medium">
+          <p className="text-lg md:text-xl text-brand-sand leading-relaxed font-medium">
             {t.intro}
           </p>
         </div>
       </section>
 
       {/* Classes Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.classes.title}</h2>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.classes.title}</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {t.classes.items.map((item, index) => (
@@ -183,10 +184,10 @@ export function FoilPage({ language }: Props) {
       </section>
 
       {/* Packages Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.packages.title}</h2>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.packages.title}</h2>
             <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.packages.subtitle}</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -211,7 +212,7 @@ export function FoilPage({ language }: Props) {
       </section>
 
       {/* Rentals Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
@@ -244,21 +245,9 @@ export function FoilPage({ language }: Props) {
       <ExtrasSection language={language} />
 
       {/* Gallery */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
-        <h2 className="text-3xl text-brand-sand mb-12 text-center font-display uppercase tracking-widest font-black">{common.gallery}</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {galleryImages.map((img, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="aspect-square overflow-hidden border border-brand-sand/20"
-            >
-              <img src={img.src} alt={img.alt} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
-            </motion.div>
-          ))}
-        </div>
+      <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto">
+        <h2 className="text-[clamp(1.6rem,7vw,2rem)] text-brand-sand mb-10 md:mb-12 text-center font-display uppercase tracking-wider sm:tracking-widest font-black">{common.gallery}</h2>
+        <GalleryLightbox images={galleryImages} />
       </section>
     </div>
   );

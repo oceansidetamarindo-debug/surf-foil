@@ -4,6 +4,7 @@ import { SurfForecastWidget } from './SurfForecastWidget';
 import { ExtrasSection } from './ExtrasSection';
 import { Trophy } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { GalleryLightbox } from './GalleryLightbox';
 
 interface Props {
   language: Language;
@@ -61,14 +62,14 @@ export function SurfPage({ language }: Props) {
   return (
     <div className="bg-brand-carbon text-brand-sand">
       {/* Hero Section */}
-      <section className="relative h-[70vh] flex items-center justify-center">
+      <section className="relative min-h-[520px] h-[68vh] flex items-center justify-center">
         <div className="absolute inset-0 bg-[url('/surfhome.jpeg')] bg-cover bg-center"></div>
         <div className="absolute inset-0 bg-brand-carbon/60"></div>
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl text-brand-sand mb-6 font-display font-black tracking-widest uppercase"
+            className="text-[clamp(2.35rem,10vw,4.5rem)] text-brand-sand mb-6 font-display font-black tracking-wider sm:tracking-widest uppercase"
           >
             {t.hero.title}
           </motion.h1>
@@ -76,7 +77,7 @@ export function SurfPage({ language }: Props) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-brand-sand/80 font-light"
+            className="text-lg md:text-2xl text-brand-sand/80 font-light"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -84,9 +85,9 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Instructor Section */}
-      <section className="py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl text-brand-sand font-display uppercase tracking-widest font-black">{common.meetInstructor}</h2>
+          <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand font-display uppercase tracking-wider sm:tracking-widest font-black">{common.meetInstructor}</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
@@ -97,7 +98,7 @@ export function SurfPage({ language }: Props) {
           >
             <img 
               src="/instructor.jpg" 
-              alt="Thomas Patenay - Surf Instructor" 
+              alt={seo.instructor} 
               className="w-full h-full object-cover"
             />
           </motion.div>
@@ -128,10 +129,10 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Classes Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.classes.title}</h2>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.classes.title}</h2>
             <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.classes.description}</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -148,7 +149,7 @@ export function SurfPage({ language }: Props) {
                   <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-2">{item.type}</h3>
                   <p className="text-brand-sand/70 text-sm uppercase tracking-widest mb-6">{item.subtitle}</p>
                   <div className="text-3xl font-bold text-brand-wood mb-4">{item.price}</div>
-                  <p className="text-brand-sand/80 italic">"{item.desc}"</p>
+                  <p className="text-brand-sand/80 italic">{item.desc}</p>
                 </div>
                 <div className="p-8 flex-grow">
                   <ul className="space-y-3">
@@ -169,10 +170,10 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Packages Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.packages.title}</h2>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.packages.title}</h2>
             <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.packages.subtitle}</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -197,7 +198,7 @@ export function SurfPage({ language }: Props) {
       </section>
 
       {/* Rentals Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
           <p className="text-brand-sand/70 mb-12">{t.rentals.description}</p>
@@ -225,30 +226,20 @@ export function SurfPage({ language }: Props) {
       <ExtrasSection language={language} />
 
       {/* Forecast Section */}
-      <section className="py-20 px-4 border-b border-brand-sand/10">
+      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.forecast.title}</h2>
+          <h2 className="text-[clamp(1.6rem,7vw,2rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.forecast.title}</h2>
           <p className="text-brand-sand/70 mb-12">{t.forecast.description}</p>
-          <SurfForecastWidget />
+          <div className="border border-brand-sand/20 bg-brand-sand/[0.03] p-3 sm:p-5 shadow-2xl">
+            <SurfForecastWidget />
+          </div>
         </div>
       </section>
 
       {/* Gallery */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
-        <h2 className="text-3xl text-brand-sand mb-12 text-center font-display uppercase tracking-widest font-black">{common.gallery}</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {galleryImages.map((img, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="aspect-square overflow-hidden border border-brand-sand/20"
-            >
-              <img src={img.src} alt={img.alt} className="w-full h-full object-cover md:grayscale md:hover:grayscale-0 md:hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
-            </motion.div>
-          ))}
-        </div>
+      <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto">
+        <h2 className="text-[clamp(1.6rem,7vw,2rem)] text-brand-sand mb-10 md:mb-12 text-center font-display uppercase tracking-wider sm:tracking-widest font-black">{common.gallery}</h2>
+        <GalleryLightbox images={galleryImages} />
       </section>
     </div>
   );
