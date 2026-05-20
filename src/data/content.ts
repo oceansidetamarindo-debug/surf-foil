@@ -263,7 +263,7 @@ export const content = {
       },
       intro: "El foil surf te invita a experimentar una nueva forma de conexión con el mar, donde cada movimiento se vuelve suave y continuo. Con un enfoque progresivo y seguro, vas a poder sentir esa sensación de \"volar\" desde tus primeras sesiones, sin necesidad de experiencia previa.",
       classes: {
-        title: "Tarjetas de foil — precio y qué incluye",
+        title: "Foil - precio y qué incluye",
         items: [
           { type: "CLASE DE FOIL", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Desde $250 por clase", features: ["2 horas", "Lycra incluida", "Casco incluido", "Seguro", "Instrucción personalizada", "Sin experiencia previa necesaria"] },
           { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Descuentos disponibles por más clases", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
