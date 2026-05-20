@@ -266,7 +266,7 @@ export const content = {
         title: "Foil - precio y qué incluye",
         items: [
           { type: "CLASE DE FOIL", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Desde $250 por clase", features: ["2 horas", "Lycra incluida", "Casco incluido", "Seguro", "Instrucción personalizada", "Sin experiencia previa necesaria"] },
-          { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Descuentos disponibles por más clases", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
+          { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Descuentos disponibles por paquetes de clases", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
         ]
       },
       rentals: {

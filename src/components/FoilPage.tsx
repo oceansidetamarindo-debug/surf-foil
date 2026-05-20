@@ -160,7 +160,7 @@ export function FoilPage({ language }: Props) {
                   <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-2">{item.type}</h3>
                   <p className="text-brand-sand/70 text-sm uppercase tracking-widest mb-6">{item.subtitle}</p>
                   <div className="text-3xl font-bold text-brand-teal mb-4">{item.price}</div>
-                  {item.desc && <p className="text-brand-sand/80 italic">"{item.desc}"</p>}
+                  {item.desc && <p className="text-brand-sand/80 italic">{item.desc}</p>}
                 </div>
                 {item.features && item.features.length > 0 && (
                   <div className="p-8 flex-grow">
