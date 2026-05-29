@@ -39,14 +39,14 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
         {/* Logo / Home Button */}
         <button 
           onClick={() => handleNavClick(null)}
-          className="flex items-center gap-3 font-display font-black text-xl md:text-2xl tracking-widest text-brand-sand hover:text-brand-wood transition-colors uppercase z-50"
+          className="flex items-center z-50"
+          aria-label="Ocean Side home"
         >
           <img 
             src="/logo.png" 
             alt={content[language].seo.alt.logo} 
-            className="w-14 h-14 md:w-16 md:h-16 object-contain rounded-full"
+            className="h-14 w-32 sm:w-36 md:w-40 object-contain bg-brand-sand rounded-sm px-2 py-1 shadow-sm"
           />
-          <span className="hidden sm:block">OCEAN SIDE</span>
         </button>
 
         {/* Desktop Navigation Links */}
