@@ -1,0 +1,107 @@
+import { ChevronDown } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
+
+interface PackageItem {
+  name: string;
+  teaser: string;
+  details: string;
+  included: string;
+  whatsappMessage: string;
+}
+
+interface Props {
+  items: PackageItem[];
+  labels: {
+    seeMore: string;
+    seeLess: string;
+    book: string;
+    customize: string;
+  };
+}
+
+const whatsappNumber = '1234567890';
+
+export function PackageCards({ items, labels }: Props) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const scrollToExtras = () => {
+    document.getElementById('personaliza-experiencia')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+
+  return (
+    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+      {items.map((item, index) => {
+        const isOpen = openIndex === index;
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(item.whatsappMessage)}`;
+
+        return (
+          <motion.article
+            key={item.name}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.08 }}
+            className="bg-brand-carbon border border-brand-sand/20 hover:border-brand-wood transition-colors p-6 flex flex-col min-h-[360px]"
+          >
+            <h3 className="text-xl font-bold tracking-wider uppercase text-brand-sand mb-4">
+              {item.name}
+            </h3>
+            <p className="text-brand-sand/75 leading-relaxed mb-5">
+              {item.teaser}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setOpenIndex(isOpen ? null : index)}
+              className="inline-flex items-center gap-2 text-brand-wood text-sm font-bold uppercase tracking-wider mb-5 self-start"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? labels.seeLess : labels.seeMore}
+              <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
+                  <p className="text-brand-sand/80 text-sm leading-relaxed mb-4">
+                    {item.details}
+                  </p>
+                  <p className="text-brand-sand/60 text-xs font-bold uppercase tracking-wider mb-5">
+                    {item.included}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <div className="mt-auto pt-5 border-t border-brand-sand/10 grid gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center bg-brand-wood hover:bg-brand-wood/80 text-brand-carbon font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm"
+              >
+                {labels.book}
+              </a>
+              <button
+                type="button"
+                onClick={scrollToExtras}
+                className="inline-flex items-center justify-center border border-brand-sand/25 hover:border-brand-wood text-brand-sand hover:text-brand-wood font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm"
+              >
+                {labels.customize}
+              </button>
+            </div>
+          </motion.article>
+        );
+      })}
+    </div>
+  );
+}

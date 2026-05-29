@@ -1,7 +1,7 @@
 import { content, Language } from '../data/content';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { Flower2, Baby, Martini, Droplets, Lock, Umbrella } from 'lucide-react';
+import { Baby, Camera, Flower2, Umbrella } from 'lucide-react';
 
 interface Props {
   language: Language;
@@ -9,7 +9,7 @@ interface Props {
 
 export function ExtrasSection({ language }: Props) {
   const t = content[language].extras;
-  const services = content[language].services.items;
+  const services = t.items;
   
   const [selectedExtras, setSelectedExtras] = useState<number[]>([]);
 
@@ -21,28 +21,28 @@ export function ExtrasSection({ language }: Props) {
 
   const handleWhatsAppClick = () => {
     const selectedNames = selectedExtras.map(i => services[i].name).join(', ');
-    const message = `Hola! Me gustaría consultar por un paquete con los siguientes extras: ${selectedNames}`;
+    const message = language === 'es'
+      ? `Hola! Me gustaría consultar por un paquete con estos extras: ${selectedNames || 'Personaliza tu experiencia'}`
+      : `Hi! I would like to ask about a package with these extras: ${selectedNames || 'Customize my experience'}`;
     window.open(`https://wa.me/1234567890?text=${encodeURIComponent(message)}`, '_blank');
   };
 
-  const icons = [Flower2, Baby, Martini, Droplets, Lock, Umbrella];
+  const icons = [Flower2, Baby, Umbrella, Camera];
   const serviceImages = [
     "/masajes.jpg",
     "/ni%C3%B1era.jpg",
-    "/gallery%203.jpg",
-    "/duchas.jpg",
-    "/lockers.jpg",
-    "/beachacces.jpg"
+    "/beachacces.jpg",
+    "/gallery%204.jpg"
   ];
 
   return (
-    <section className="py-20 px-4 border-b border-brand-sand/10">
+    <section id="personaliza-experiencia" className="scroll-mt-24 py-20 px-4 border-b border-brand-sand/10">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.title}</h2>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {services.map((item, index) => {
             const isSelected = selectedExtras.includes(index);
             const Icon = icons[index];

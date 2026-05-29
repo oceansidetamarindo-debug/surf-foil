@@ -21,7 +21,7 @@ export function EntryScreen({ language, setBranch }: Props) {
     <div className="h-full w-full flex flex-col md:flex-row relative overflow-hidden bg-brand-carbon">
       
       {/* Central Title - Positioned absolutely so it floats over the split */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center pointer-events-none px-3 sm:px-5">
+      <div className="absolute inset-x-0 top-1/2 md:top-[62%] -translate-y-1/2 md:translate-y-0 z-20 flex justify-center pointer-events-none px-3 sm:px-5">
         <motion.h1 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -52,9 +52,6 @@ export function EntryScreen({ language, setBranch }: Props) {
           <h2 className="text-6xl md:text-8xl font-display font-black text-brand-sand tracking-widest uppercase transition-transform duration-500 md:group-hover:scale-110 md:group-hover:-translate-y-2">
             {t.surf}
           </h2>
-          <span className="mt-6 opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 text-brand-wood text-lg font-bold tracking-widest uppercase border-b-2 border-brand-wood pb-1">
-            {language === 'es' ? 'Explorar' : 'Explore'}
-          </span>
         </div>
       </button>
 
@@ -79,9 +76,6 @@ export function EntryScreen({ language, setBranch }: Props) {
           <h2 className="text-6xl md:text-8xl font-display font-black text-brand-sand tracking-widest uppercase transition-transform duration-500 md:group-hover:scale-110 md:group-hover:-translate-y-2">
             {t.foil}
           </h2>
-          <span className="mt-6 opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 text-brand-teal text-lg font-bold tracking-widest uppercase border-b-2 border-brand-teal pb-1">
-            {language === 'es' ? 'Explorar' : 'Explore'}
-          </span>
         </div>
       </button>
 

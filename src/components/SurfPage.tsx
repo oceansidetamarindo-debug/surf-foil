@@ -5,6 +5,7 @@ import { ExtrasSection } from './ExtrasSection';
 import { Trophy } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { GalleryLightbox } from './GalleryLightbox';
+import { PackageCards } from './PackageCards';
 
 interface Props {
   language: Language;
@@ -48,8 +49,8 @@ export function SurfPage({ language }: Props) {
   useSEO({
     title: "Clases de Surf en Tamarindo | Surf Lessons Tamarindo Costa Rica",
     description: language === 'es'
-      ? "Clases de surf en Tamarindo. Instructor WSL, campeón nacional 2024 y 2026. Personalizada $100 · Grupal $85. Duchas, lockers y bar en Pangas Restaurant."
-      : "Surf lessons in Tamarindo. WSL competitor, national champion 2024 & 2026. Private $100 · Group $85. Showers, lockers and bar at Pangas Restaurant."
+      ? "Clases de surf en Tamarindo. Instructor WSL, campeón nacional 2024 y 2026. Duchas, lockers y bar en Pangas Restaurant."
+      : "Surf lessons in Tamarindo. WSL competitor, national champion 2024 & 2026. Showers, lockers and bar at Pangas Restaurant."
   });
 
   const galleryImages = [
@@ -73,22 +74,11 @@ export function SurfPage({ language }: Props) {
           >
             {t.hero.title}
           </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg md:text-2xl text-brand-sand/80 font-light"
-          >
-            {t.hero.subtitle}
-          </motion.p>
         </div>
       </section>
 
       {/* Instructor Section */}
       <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto border-b border-brand-sand/10">
-        <div className="text-center mb-12">
-          <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand font-display uppercase tracking-wider sm:tracking-widest font-black">{common.meetInstructor}</h2>
-        </div>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
@@ -97,7 +87,7 @@ export function SurfPage({ language }: Props) {
             className="aspect-[3/4] max-w-md mx-auto w-full overflow-hidden bg-brand-carbon border-4 border-brand-wood relative"
           >
             <img 
-              src="/instructor.jpg" 
+              src="/thomas-surf.jpg" 
               alt={seo.instructor} 
               className="w-full h-full object-cover"
             />
@@ -119,6 +109,9 @@ export function SurfPage({ language }: Props) {
                 </div>
               ))}
             </div>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-5 font-display uppercase tracking-wider sm:tracking-widest font-black">
+              {common.meetInstructor}
+            </h2>
             <div className="text-lg text-brand-sand/80 leading-relaxed space-y-4">
               {t.instructor.bio.split('\n\n').map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
@@ -148,7 +141,14 @@ export function SurfPage({ language }: Props) {
                 <div className="p-8 border-b border-brand-sand/10 bg-brand-sand/5">
                   <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-2">{item.type}</h3>
                   <p className="text-brand-sand/70 text-sm uppercase tracking-widest mb-6">{item.subtitle}</p>
-                  <div className="text-3xl font-bold text-brand-wood mb-4">{item.price}</div>
+                  <a
+                    href={`https://wa.me/1234567890?text=${encodeURIComponent(language === 'es' ? `Hola! Quiero consultar disponibilidad para ${item.type} en Ocean Side.` : `Hi! I want to check availability for ${item.type} at Ocean Side.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center bg-brand-wood hover:bg-brand-wood/80 text-brand-carbon text-sm font-bold uppercase tracking-wider px-5 py-3 mb-4 transition-colors"
+                  >
+                    {item.price}
+                  </a>
                   <p className="text-brand-sand/80 italic">{item.desc}</p>
                 </div>
                 <div className="p-8 flex-grow">
@@ -176,24 +176,7 @@ export function SurfPage({ language }: Props) {
             <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.packages.title}</h2>
             <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.packages.subtitle}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {t.packages.items.map((item, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col h-full"
-              >
-                <h3 className="text-xl font-bold tracking-wider uppercase text-brand-sand mb-4">{item.name}</h3>
-                <p className="text-brand-sand/70 mb-8 flex-grow">{item.desc}</p>
-                <div className="pt-4 border-t border-brand-sand/10">
-                  <span className="text-brand-wood text-sm font-bold tracking-wider uppercase">{item.price}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <PackageCards items={t.packages.items} labels={t.packages.labels} />
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { content, Language } from '../data/content';
 import { motion } from 'motion/react';
 import { useSEO } from '../hooks/useSEO';
-import { Flower2, Baby, Martini, Droplets, Lock, Umbrella } from 'lucide-react';
+import { Baby, Camera, Flower2, Lock, Martini, PersonStanding, Umbrella } from 'lucide-react';
 
 interface Props {
   language: Language;
@@ -13,18 +13,19 @@ export function ServicesPage({ language }: Props) {
   useSEO({
     title: "Otros Servicios | Ocean Side Tamarindo",
     description: language === 'es'
-      ? "Descubre otros servicios como masajes, niñera, cocktails y brunch en Pangas Restaurant."
-      : "Discover other services like massages, nanny, cocktails and brunch at Pangas Restaurant."
+      ? "Descubre otros servicios como masajes, niñera, cocktails, fotos, video y yoga en Tamarindo."
+      : "Discover other services like massages, nanny, cocktails, photo, video and yoga in Tamarindo."
   });
 
-  const icons = [Flower2, Baby, Martini, Droplets, Lock, Umbrella];
+  const icons = [Flower2, Baby, Martini, Lock, Umbrella, Camera, PersonStanding];
   const serviceImages = [
     "/masajes.jpg",
     "/ni%C3%B1era.jpg",
     "/gallery%203.jpg",
-    "/duchas.jpg",
     "/lockers.jpg",
-    "/beachacces.jpg"
+    "/beachacces.jpg",
+    "/gallery%204.jpg",
+    "/surfhome.jpeg"
   ];
 
   return (

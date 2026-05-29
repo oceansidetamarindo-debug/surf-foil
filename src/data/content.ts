@@ -35,17 +35,24 @@ export const content = {
     services: {
       title: "Other Services",
       items: [
-        { name: "Massages", desc: "Book your massage before or after class. The best way to end a day in the ocean.", price: "Price to be confirmed" },
+        { name: "Massages", desc: "Book your massage before or after your lesson. The best way to end a day in the ocean.", price: "Price to be confirmed" },
         { name: "Nanny", desc: "Professional supervision for kids while adults are in the water. Worry-free.", price: "Price to be confirmed" },
         { name: "Cocktails & Brunch", desc: "Enjoy a drink or brunch at Pangas Restaurant with an ocean view. The perfect complement.", price: "Price to be confirmed" },
-        { name: "Showers", desc: "Full facilities to shower after your session.", price: "Included in classes" },
-        { name: "Lockers", desc: "Store your belongings safely during the entire class.", price: "Included in classes" },
-        { name: "Beach Club Access", desc: "Access to Puerta de Sal facilities and its beachfront beach club.", price: "Price to be confirmed" }
+        { name: "Lockers", desc: "Store your belongings safely during the entire lesson.", price: "Included in lessons" },
+        { name: "Beach Club Access", desc: "Access to Puerta de Sal facilities and its beachfront beach club.", price: "Price to be confirmed" },
+        { name: "Photo & Video", desc: "Add photo and video coverage to take your ocean session home.", price: "Price to be confirmed" },
+        { name: "Yoga", desc: "A calm land session to stretch, breathe and reset by the ocean.", price: "Price to be confirmed" }
       ]
     },
     extras: {
       title: "Customize your experience",
-      button: "Ask us about your custom combo on WhatsApp →"
+      button: "Ask us about your custom combo on WhatsApp →",
+      items: [
+        { name: "Massages", desc: "Book your massage before or after your lesson. The best way to end a day in the ocean.", price: "Price to be confirmed" },
+        { name: "Nanny", desc: "Professional supervision for kids while adults are in the water. Worry-free.", price: "Price to be confirmed" },
+        { name: "Beach Club Access", desc: "Access to Puerta de Sal facilities and its beachfront beach club.", price: "Price to be confirmed" },
+        { name: "Photo & Video", desc: "Add photo and video coverage to take your ocean session home.", price: "Price to be confirmed" }
+      ]
     },
     surf: {
       hero: {
@@ -63,11 +70,11 @@ export const content = {
         bio: "Tomás Pathenay is 18 years old and already competing at the highest level of professional surfing. Costa Rican National Champion Sub-18 in 2024 and reigning champion in 2026, Latin American Champion, and active WSL competitor — his surfing is more than technique: it's the result of growing up in the water, a family built around the ocean, and years of real work.\n\nThat's exactly what he brings to every lesson: precision, ocean reading, and the ability to see what each student needs to take the next step."
       },
       classes: {
-        title: "Surf Classes",
-        description: "From your first wave to competition maneuvers. Every class, one step closer to the surfer you want to be.",
+        title: "Surf Lessons",
+        description: "From your first wave to competition maneuvers. Every lesson, one step closer to the surfer you want to be.",
         items: [
-          { type: "PRIVATE CLASS", subtitle: "1 on 1 · dedicated instructor", price: "$100 per person", desc: "The fastest way to progress, with a 100% personalized approach based on your level and goals.", features: ["2 hours of class", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "100% personalized attention"] },
-          { type: "GROUP CLASS", subtitle: "From 3 people", price: "$85 per person", desc: "Learn in a group and share the process with other surfers. An ideal option to progress together, get motivated and enjoy the water as a team, in a dynamic and fun environment.", features: ["2 hours of class", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "+4 people: an extra instructor is added"] }
+          { type: "PRIVATE LESSON", subtitle: "1 on 1 · dedicated instructor", price: "Check availability", desc: "The fastest way to progress, with a 100% personalized approach based on your level and goals.", features: ["2-hour lesson", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "100% personalized attention"] },
+          { type: "GROUP LESSON", subtitle: "From 3 people", price: "Check availability", desc: "Learn in a group and share the process with other surfers. An ideal option to progress together, get motivated and enjoy the water as a team, in a dynamic and fun environment.", features: ["2-hour lesson", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "+4 people: an extra instructor is added"] }
         ]
       },
       rentals: {
@@ -80,12 +87,19 @@ export const content = {
         ]
       },
       packages: {
-        title: "More than a lesson — an experience",
-        subtitle: "We design custom packages so your day in the ocean is complete from start to finish.",
+        title: "Surf packages",
+        subtitle: "Pick the format that fits your goals and customize the rest of the experience.",
+        labels: {
+          seeMore: "See more",
+          seeLess: "See less",
+          book: "Book",
+          customize: "Customize"
+        },
         items: [
-          { name: "Surf + Puerta de Sal Experience", desc: "Surf class (private or group) + full access to facilities: showers, lockers, bar. Optional massage. Ideal for guests of Puerta de Sal and El Tesoro hotels.", price: "Price to be confirmed" },
-          { name: "Surf & Brunch / Cocktail", desc: "Surf class + brunch or cocktail at Pangas included. The best ending after a wave: a good drink with an ocean view.", price: "Price to be confirmed" },
-          { name: "Full Family", desc: "Class for adults + nanny included while kids are supervised. A worry-free day in the ocean for the whole family.", price: "Price to be confirmed" }
+          { name: "Surf Lesson", teaser: "1 to 4 people. 100% personalized approach based on your level and goals.", details: "The fastest way to progress. We work on your technique, ocean reading and wave selection from day one. Private or in a group, always with direct instructor attention.", included: "2 hours · board, lycra, showers and lockers included", whatsappMessage: "Hi! I want to book a Surf Lesson at Ocean Side." },
+          { name: "Ocean Side Progress Pack", teaser: "2 days of lessons + video analysis to fast-track your progress.", details: "We film your surfing, analyze it together and work on the key points so every session counts twice as much. Ideal if you want real results in a short time.", included: "5 hours · board, lycra and videos included", whatsappMessage: "Hi! I want to book the Ocean Side Progress Pack." },
+          { name: "Mini Grom", teaser: "For kids under 13. Safety, confidence and fun in the ocean.", details: "A program designed so kids can experience the ocean from an early age. The instructor adapts every lesson to the child's age and level, always prioritizing safety and the desire to come back.", included: "2 hours · board and lycra included", whatsappMessage: "Hi! I want to book the Mini Grom package at Ocean Side." },
+          { name: "Ocean Side Surf Trips", teaser: "Explore the best nearby spots based on the day's conditions. Guided and tailored to your level.", details: "We head out in search of the best waves based on conditions. Advanced in-water coaching, real-time feedback and the spots only locals know.", included: "4/6 hours · snack and a refreshing drink included", whatsappMessage: "Hi! I want to book Ocean Side Surf Trips." }
         ]
       },
       forecast: {
@@ -110,30 +124,25 @@ export const content = {
       },
       intro: "Foil surf invites you to experience a new way of connecting with the ocean, where every movement becomes smooth and continuous. With a progressive and safe approach, you'll be able to feel that sensation of \"flying\" from your very first sessions — no prior experience needed.",
       classes: {
-        title: "Foil Classes",
+        title: "Foil lessons - what is included",
         items: [
-          { type: "FOIL CLASS", subtitle: "E-Foil · Tow-in · Surf Foil", price: "From $250 per class", features: ["2 hours", "Lycra included", "Helmet included", "Insurance", "Personalized instruction", "No prior experience needed"] },
-          { type: "PACKAGES", subtitle: "More classes, more discount", price: "Discounts available for more classes", desc: "Ask us on WhatsApp to build your custom package.", features: [] }
+          { type: "FOIL LESSON", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Check availability", features: ["2 hours", "Lycra included", "Helmet included", "Insurance", "Personalized instruction", "No prior experience needed"] },
+          { type: "PACKAGES", subtitle: "More lessons, more discount", price: "Check availability", desc: "Ask us on WhatsApp to build your custom package.", features: [] }
         ]
       },
       rentals: {
         title: "Foil Rentals",
         description: "KT equipment rental is available for riders with prior foil experience.",
-        note: "Foil rental is available for people with prior foil experience or who have completed at least one introductory class with us.",
+        note: "Foil rental is available for people with prior foil experience or who have completed at least one introductory lesson with us.",
         items: [
           { type: "Complete Setup" },
           { type: "Board Only" },
           { type: "Foil Only" }
         ]
       },
-      packages: {
-        title: "More than a lesson — an experience",
-        subtitle: "We design custom packages so your day in the ocean is complete from start to finish.",
-        items: [
-          { name: "Foil + Puerta de Sal Experience", desc: "Foil class + full access to facilities. Optional massage. The perfect combination of adrenaline and relaxation.", price: "Price to be confirmed" },
-          { name: "Foil & Brunch / Cocktail", desc: "Foil class + brunch or cocktail at Pangas included. The best ending after a wave: a good drink with an ocean view.", price: "Price to be confirmed" },
-          { name: "Full Family", desc: "Class for adults + nanny included while kids are supervised. A worry-free day in the ocean for the whole family.", price: "Price to be confirmed" }
-        ]
+      forecast: {
+        title: "Surf Forecast",
+        description: "How are the waves? Check real-time conditions before your session."
       }
     },
     common: {
@@ -141,7 +150,8 @@ export const content = {
       bookNow: "Book Now via WhatsApp",
       back: "Back to Home",
       followUs: "Follow Us",
-      meetInstructor: "Meet your instructor"
+      meetInstructor: "Meet your instructor",
+      availability: "Check availability"
     },
     seo: {
       alt: {
@@ -191,14 +201,21 @@ export const content = {
         { name: "Masajes", desc: "Reservá tu masaje antes o después de la clase. El mejor cierre para un día en el mar.", price: "Precio a confirmar" },
         { name: "Niñera", desc: "Supervisión profesional para los chicos mientras los adultos están en el agua. Sin preocupaciones.", price: "Precio a confirmar" },
         { name: "Cocktails & Brunch", desc: "Disfrutá un trago o brunch en Pangas Restaurant con vista al mar. El complemento perfecto.", price: "Precio a confirmar" },
-        { name: "Duchas", desc: "Instalaciones completas para ducharte al terminar tu sesión.", price: "Incluido en clases" },
         { name: "Lockers", desc: "Guardá tus pertenencias con total seguridad durante toda la clase.", price: "Incluido en clases" },
-        { name: "Acceso Beach Club", desc: "Acceso a las instalaciones de Puerta de Sal y su beach club frente al mar.", price: "Precio a confirmar" }
+        { name: "Acceso Beach Club", desc: "Acceso a las instalaciones de Puerta de Sal y su beach club frente al mar.", price: "Precio a confirmar" },
+        { name: "Fotos y Video", desc: "Sumá cobertura de fotos y video para llevarte el recuerdo de tu sesión en el mar.", price: "Precio a confirmar" },
+        { name: "Yoga", desc: "Una sesión en tierra para estirar, respirar y resetear frente al mar.", price: "Precio a confirmar" }
       ]
     },
     extras: {
       title: "Personaliza tu experiencia",
-      button: "Consultanos tu combinación por WhatsApp →"
+      button: "Consultanos tu combinación por WhatsApp →",
+      items: [
+        { name: "Masajes", desc: "Reservá tu masaje antes o después de la clase. El mejor cierre para un día en el mar.", price: "Precio a confirmar" },
+        { name: "Niñera", desc: "Supervisión profesional para los chicos mientras los adultos están en el agua. Sin preocupaciones.", price: "Precio a confirmar" },
+        { name: "Acceso Beach Club", desc: "Acceso a las instalaciones de Puerta de Sal y su beach club frente al mar.", price: "Precio a confirmar" },
+        { name: "Fotos y Video", desc: "Sumá cobertura de fotos y video para llevarte el recuerdo de tu sesión en el mar.", price: "Precio a confirmar" }
+      ]
     },
     surf: {
       hero: {
@@ -219,8 +236,8 @@ export const content = {
         title: "Clases de Surf",
         description: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser.",
         items: [
-          { type: "CLASE PERSONALIZADA", subtitle: "1 a 1 · instructor dedicado", price: "$100 por persona", desc: "La forma más rápida de progresar, con un enfoque 100% personalizado según tu nivel y tus objetivos.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "Atención 100% personalizada"] },
-          { type: "CLASE GRUPAL", subtitle: "A partir de 3 personas", price: "$85 por persona", desc: "Aprendé en grupo y compartí el proceso con otros surfers. Una opción ideal para progresar juntos, motivarse y disfrutar el agua en equipo, en un ambiente dinámico y divertido.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "+4 personas: se agrega un instructor"] }
+          { type: "CLASE PERSONALIZADA", subtitle: "1 a 1 · instructor dedicado", price: "Consultar disponibilidad", desc: "La forma más rápida de progresar, con un enfoque 100% personalizado según tu nivel y tus objetivos.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "Atención 100% personalizada"] },
+          { type: "CLASE GRUPAL", subtitle: "A partir de 3 personas", price: "Consultar disponibilidad", desc: "Aprendé en grupo y compartí el proceso con otros surfers. Una opción ideal para progresar juntos, motivarse y disfrutar el agua en equipo, en un ambiente dinámico y divertido.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "+4 personas: se agrega un instructor"] }
         ]
       },
       rentals: {
@@ -233,12 +250,19 @@ export const content = {
         ]
       },
       packages: {
-        title: "Más que una clase — una experiencia",
-        subtitle: "Diseñamos paquetes a medida para que tu día en el mar sea completo de principio a fin.",
+        title: "Paquetes de surf",
+        subtitle: "Elegí el formato que mejor acompaña tus objetivos y personalizá el resto de la experiencia.",
+        labels: {
+          seeMore: "Ver más",
+          seeLess: "Ver menos",
+          book: "Reservar",
+          customize: "Mejorá tu experiencia"
+        },
         items: [
-          { name: "Surf + Experiencia Puerta de Sal", desc: "Clase de surf (personalizada o grupal) + acceso completo a las instalaciones: duchas, lockers, bar. Masaje opcional. Ideal para huéspedes de los hoteles Puerta de Sal y El Tesoro.", price: "Precio a confirmar con el cliente" },
-          { name: "Surf & Brunch / Cóctel", desc: "Clase de surf o foil + brunch o cóctel en Pangas incluido. El mejor cierre después de una ola: un buen trago con vista al mar.", price: "Precio a confirmar con el cliente" },
-          { name: "Familia Completa", desc: "Clase para adultos + niñera incluida mientras los chicos están supervisados. Un día en el mar sin preocupaciones para toda la familia.", price: "Precio a confirmar con el cliente" }
+          { name: "Clase de Surf", teaser: "De 1 a 4 personas. Enfoque 100% personalizado según tu nivel y objetivos.", details: "La forma más rápida de progresar. Trabajamos tu técnica, lectura del mar y toma de olas desde el primer día. Privada o en grupo, siempre con atención directa del instructor.", included: "2 horas · tabla, lycra, duchas y lockers incluidos", whatsappMessage: "Hola! Quiero reservar una Clase de Surf en Ocean Side." },
+          { name: "Ocean Side Progress Pack", teaser: "2 días de clases + análisis de video para acelerar tu progreso.", details: "Grabamos tu surf, lo analizamos juntos y trabajamos los puntos clave para que cada sesión cuente el doble. Ideal si querés resultados reales en poco tiempo.", included: "5 horas · tabla, lycra y videos incluidos", whatsappMessage: "Hola! Quiero reservar el Ocean Side Progress Pack." },
+          { name: "Mini Grom", teaser: "Clases para menores de 13 años. Seguridad, confianza y diversión en el océano.", details: "Un programa pensado para que los chicos vivan el mar desde chicos. El instructor adapta cada clase a la edad y nivel del niño, priorizando siempre la seguridad y las ganas de volver.", included: "2 horas · tabla y lycra incluidas", whatsappMessage: "Hola! Quiero reservar el paquete Mini Grom en Ocean Side." },
+          { name: "Ocean Side Surf Trips", teaser: "Explorá los mejores spots del día con un guía experto. Personalizado para tu nivel.", details: "Salimos en busca de las mejores olas según las condiciones. Coaching avanzado en el agua, feedback en tiempo real y los spots que solo los locales conocen.", included: "4 a 6 horas · snack y bebida incluidos", whatsappMessage: "Hola! Quiero reservar Ocean Side Surf Trips." }
         ]
       },
       forecast: {
@@ -263,10 +287,10 @@ export const content = {
       },
       intro: "El foil surf te invita a experimentar una nueva forma de conexión con el mar, donde cada movimiento se vuelve suave y continuo. Con un enfoque progresivo y seguro, vas a poder sentir esa sensación de \"volar\" desde tus primeras sesiones, sin necesidad de experiencia previa.",
       classes: {
-        title: "Foil - precio y qué incluye",
+        title: "Foil - qué incluye",
         items: [
-          { type: "CLASE DE FOIL", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Desde $250 por clase", features: ["2 horas", "Lycra incluida", "Casco incluido", "Seguro", "Instrucción personalizada", "Sin experiencia previa necesaria"] },
-          { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Descuentos disponibles por paquetes de clases", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
+          { type: "CLASE DE FOIL", subtitle: "E-Foil · Tow-in · Surf Foil", price: "Consultar disponibilidad", features: ["2 horas", "Lycra incluida", "Casco incluido", "Seguro", "Instrucción personalizada", "Sin experiencia previa necesaria"] },
+          { type: "PAQUETES", subtitle: "Más clases, más descuento", price: "Consultar disponibilidad", desc: "Consultanos por WhatsApp para armar tu paquete a medida.", features: [] }
         ]
       },
       rentals: {
@@ -279,14 +303,9 @@ export const content = {
           { type: "Solo Foil" }
         ]
       },
-      packages: {
-        title: "Más que una clase — una experiencia",
-        subtitle: "Diseñamos paquetes a medida para que tu día en el mar sea completo de principio a fin.",
-        items: [
-          { name: "Foil + Experiencia Puerta de Sal", desc: "Clase de foil + acceso completo a las instalaciones. Masaje opcional. La combinación perfecta de adrenalina y relax.", price: "Precio a confirmar con el cliente" },
-          { name: "Foil & Brunch / Cóctel", desc: "Clase de foil + brunch o cóctel en Pangas incluido. El mejor cierre después de una ola: un buen trago con vista al mar.", price: "Precio a confirmar con el cliente" },
-          { name: "Familia Completa", desc: "Clase para adultos + niñera incluida mientras los chicos están supervisados. Un día en el mar sin preocupaciones para toda la familia.", price: "Precio a confirmar con el cliente" }
-        ]
+      forecast: {
+        title: "Pronóstico de Surf",
+        description: "¿Cómo están las olas? Revisá las condiciones en tiempo real antes de tu clase."
       }
     },
     common: {
@@ -294,7 +313,8 @@ export const content = {
       bookNow: "Reserva por WhatsApp",
       back: "Volver al Inicio",
       followUs: "Síguenos",
-      meetInstructor: "Conoce a tu instructor"
+      meetInstructor: "Conoce a tu instructor",
+      availability: "Consultar disponibilidad"
     },
     seo: {
       alt: {
