@@ -87,7 +87,7 @@ export const content = {
         ]
       },
       packages: {
-        title: "Surf packages",
+        title: "Surf Lessons",
         subtitle: "Pick the format that fits your goals and customize the rest of the experience.",
         labels: {
           seeMore: "See more",
@@ -250,7 +250,7 @@ export const content = {
         ]
       },
       packages: {
-        title: "Paquetes de surf",
+        title: "Clases de Surf",
         subtitle: "Elegí el formato que mejor acompaña tus objetivos y personalizá el resto de la experiencia.",
         labels: {
           seeMore: "Ver más",

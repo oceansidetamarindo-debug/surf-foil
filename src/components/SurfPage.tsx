@@ -121,55 +121,7 @@ export function SurfPage({ language }: Props) {
         </div>
       </section>
 
-      {/* Classes Section */}
-      <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.classes.title}</h2>
-            <p className="text-lg text-brand-sand/70 max-w-2xl mx-auto">{t.classes.description}</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {t.classes.items.map((item, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon border border-brand-sand/20 flex flex-col h-full"
-              >
-                <div className="p-8 border-b border-brand-sand/10 bg-brand-sand/5">
-                  <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-2">{item.type}</h3>
-                  <p className="text-brand-sand/70 text-sm uppercase tracking-widest mb-6">{item.subtitle}</p>
-                  <a
-                    href={`https://wa.me/1234567890?text=${encodeURIComponent(language === 'es' ? `Hola! Quiero consultar disponibilidad para ${item.type} en Ocean Side.` : `Hi! I want to check availability for ${item.type} at Ocean Side.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center bg-brand-wood hover:bg-brand-wood/80 text-brand-carbon text-sm font-bold uppercase tracking-wider px-5 py-3 mb-4 transition-colors"
-                  >
-                    {item.price}
-                  </a>
-                  <p className="text-brand-sand/80 italic">{item.desc}</p>
-                </div>
-                <div className="p-8 flex-grow">
-                  <ul className="space-y-3">
-                    {item.features?.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3 text-brand-sand/80">
-                        <svg className="w-5 h-5 text-brand-wood flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Packages Section */}
+      {/* Surf Lessons Section */}
       <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
