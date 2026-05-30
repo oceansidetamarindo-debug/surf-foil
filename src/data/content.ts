@@ -67,7 +67,7 @@ export const content = {
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Tomás Pathenay is 18 years old and already competing at the highest level of professional surfing. Costa Rican National Champion Sub-18 in 2024 and reigning champion in 2026, Latin American Champion, and active WSL competitor — his surfing is more than technique: it's the result of growing up in the water, a family built around the ocean, and years of real work.\n\nThat's exactly what he brings to every lesson: precision, ocean reading, and the ability to see what each student needs to take the next step."
+        bio: "Tomás Pathenay takes you from your first wave to high-performance surfing.\n\nHe developed a strong passion for surfing from a young age and today represents the new generation of Costa Rica.\n\nHis surfing is more than technique. It’s the result of growing up in Playa Tamarindo, a family built around the ocean and years of real work.\n\nThat’s exactly what he brings to every lesson: precision, ocean reading and the ability to see what each person needs to take the next step."
       },
       classes: {
         title: "Surf Lessons",
@@ -120,7 +120,7 @@ export const content = {
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Tomás's technical foundation in high-performance surfing is what makes his foil lessons unique. The balance, water reading, and body control he developed competing in the WSL are exactly the skills needed to master foil — and the same ones he teaches from day one.\n\nYou don't need prior experience. You need the right instructor."
+        bio: "Tomás Pathenay takes you from your first wave to high-performance surfing.\n\nHe developed a strong passion for surfing from a young age and today represents the new generation of Costa Rica.\n\nHis surfing is more than technique. It’s the result of growing up in Playa Tamarindo, a family built around the ocean and years of real work.\n\nThat’s exactly what he brings to every lesson: precision, ocean reading and the ability to see what each person needs to take the next step."
       },
       intro: "Foil surf invites you to experience a new way of connecting with the ocean, where every movement becomes smooth and continuous. With a progressive and safe approach, you'll be able to feel that sensation of \"flying\" from your very first sessions — no prior experience needed.",
       classes: {
@@ -230,7 +230,7 @@ export const content = {
           "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
           "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Tomás Pathenay tiene 18 años y ya compite al más alto nivel del surf mundial. Campeón nacional de Costa Rica Sub-18 en 2024 y actual campeón 2026, campeón latinoamericano y competidor activo del WSL — su surf no es solo técnica: es el resultado de crecer en el agua, de una familia que vive el mar y de años de trabajo real.\n\nEso mismo es lo que trae a cada clase: precisión, lectura del océano y la capacidad de ver en cada alumno lo que necesita para dar el siguiente paso."
+        bio: "Tomás Pathenay te acompaña desde tu primera ola hasta el surf de alto rendimiento.\n\nDesarrolló una fuerte pasión por el surf desde muy chico y hoy representa a la nueva generación de Costa Rica.\n\nSu surf es más que técnica. Es el resultado de crecer en Playa Tamarindo, en una familia construida alrededor del océano y de años de trabajo real.\n\nEso es exactamente lo que trae a cada clase: precisión, lectura del océano y la capacidad de ver qué necesita cada persona para dar el siguiente paso."
       },
       classes: {
         title: "Clases de Surf",
@@ -283,7 +283,7 @@ export const content = {
           "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
           "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "La base técnica de Tomás en surf de alto rendimiento es lo que hace únicas sus clases de foil. El equilibrio, la lectura del agua y el control corporal que desarrolló compitiendo en el WSL son exactamente las habilidades que se necesitan para dominar el foil — y las mismas que enseña desde el primer día.\n\nNo necesitás experiencia previa. Necesitás el instructor correcto."
+        bio: "Tomás Pathenay te acompaña desde tu primera ola hasta el surf de alto rendimiento.\n\nDesarrolló una fuerte pasión por el surf desde muy chico y hoy representa a la nueva generación de Costa Rica.\n\nSu surf es más que técnica. Es el resultado de crecer en Playa Tamarindo, en una familia construida alrededor del océano y de años de trabajo real.\n\nEso es exactamente lo que trae a cada clase: precisión, lectura del océano y la capacidad de ver qué necesita cada persona para dar el siguiente paso."
       },
       intro: "El foil surf te invita a experimentar una nueva forma de conexión con el mar, donde cada movimiento se vuelve suave y continuo. Con un enfoque progresivo y seguro, vas a poder sentir esa sensación de \"volar\" desde tus primeras sesiones, sin necesidad de experiencia previa.",
       classes: {
