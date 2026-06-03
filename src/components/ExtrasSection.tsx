@@ -11,6 +11,19 @@ interface Props {
 export function ExtrasSection({ language, variant = 'surf' }: Props) {
   const t = content[language].extras;
   const services = variant === 'foil' ? t.foilItems : t.items;
+  const accent = variant === 'foil'
+    ? {
+        border: 'border-brand-teal',
+        text: 'text-brand-teal',
+        bg: 'bg-brand-teal',
+        hoverBg: 'hover:bg-brand-teal/80'
+      }
+    : {
+        border: 'border-brand-wood',
+        text: 'text-brand-wood',
+        bg: 'bg-brand-wood',
+        hoverBg: 'hover:bg-brand-wood/80'
+      };
   
   const [selectedExtras, setSelectedExtras] = useState<number[]>([]);
 
@@ -55,7 +68,7 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
                 onClick={() => toggleExtra(index)}
                 className={`group relative min-h-[260px] overflow-hidden text-left p-6 border transition-all duration-300 flex flex-col h-full ${
                   isSelected 
-                    ? 'bg-brand-carbon border-brand-wood' 
+                    ? `bg-brand-carbon ${accent.border}` 
                     : 'bg-brand-carbon border-brand-sand/25 hover:border-brand-sand/60'
                 }`}
               >
@@ -74,13 +87,13 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
 
                 <div className="relative z-10 flex justify-between items-start mb-4">
                   <div className="flex flex-col gap-3">
-                    <Icon className={`w-6 h-6 ${isSelected ? 'text-brand-wood' : 'text-brand-sand/70'}`} />
-                    <h3 className={`text-lg font-bold tracking-wider uppercase ${isSelected ? 'text-brand-wood' : 'text-brand-sand'}`}>
+                    <Icon className={`w-6 h-6 ${isSelected ? accent.text : 'text-brand-sand/70'}`} />
+                    <h3 className={`text-lg font-bold tracking-wider uppercase ${isSelected ? accent.text : 'text-brand-sand'}`}>
                       {item.name}
                     </h3>
                   </div>
                   <div className={`w-6 h-6 border flex items-center justify-center transition-colors flex-shrink-0 ${
-                    isSelected ? 'bg-brand-wood border-brand-wood' : 'border-brand-sand/50'
+                    isSelected ? `${accent.bg} ${accent.border}` : 'border-brand-sand/50'
                   }`}>
                     {isSelected && (
                       <svg className="w-4 h-4 text-brand-carbon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -101,7 +114,7 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
         <div className="text-center">
           <button 
             onClick={handleWhatsAppClick}
-            className="inline-flex items-center justify-center bg-brand-wood hover:bg-brand-wood/80 text-brand-carbon font-bold uppercase tracking-wider py-4 px-8 transition-colors"
+            className={`inline-flex items-center justify-center ${accent.bg} ${accent.hoverBg} text-brand-carbon font-bold uppercase tracking-wider py-4 px-8 transition-colors`}
           >
             {t.button}
           </button>

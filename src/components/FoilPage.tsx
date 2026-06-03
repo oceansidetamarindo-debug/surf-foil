@@ -58,7 +58,7 @@ export function FoilPage({ language }: Props) {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="aspect-[3/4] max-w-md mx-auto w-full overflow-hidden bg-brand-carbon border-4 border-brand-wood relative"
+            className="aspect-[3/4] max-w-md mx-auto w-full overflow-hidden bg-brand-carbon border-4 border-brand-teal relative"
           >
             <img 
               src="/instructor.jpg" 
@@ -102,7 +102,7 @@ export function FoilPage({ language }: Props) {
             <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.packages.title}</h2>
             <p className="text-lg text-brand-sand/70 max-w-3xl mx-auto">{t.packages.subtitle}</p>
           </div>
-          <PackageCards items={t.packages.items} labels={t.packages.labels} />
+          <PackageCards items={t.packages.items} labels={t.packages.labels} accent="teal" />
         </div>
       </section>
 

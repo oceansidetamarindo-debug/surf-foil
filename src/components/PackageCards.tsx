@@ -13,6 +13,7 @@ interface PackageItem {
 
 interface Props {
   items: PackageItem[];
+  accent?: 'wood' | 'teal';
   labels: {
     seeMore: string;
     seeLess: string;
@@ -23,8 +24,24 @@ interface Props {
 
 const whatsappNumber = '1234567890';
 
-export function PackageCards({ items, labels }: Props) {
+const accentClasses = {
+  wood: {
+    hoverBorder: 'hover:border-brand-wood',
+    text: 'text-brand-wood',
+    button: 'bg-brand-wood hover:bg-brand-wood/80',
+    outlineHover: 'hover:border-brand-wood hover:text-brand-wood'
+  },
+  teal: {
+    hoverBorder: 'hover:border-brand-teal',
+    text: 'text-brand-teal',
+    button: 'bg-brand-teal hover:bg-brand-teal/80',
+    outlineHover: 'hover:border-brand-teal hover:text-brand-teal'
+  }
+};
+
+export function PackageCards({ items, labels, accent = 'wood' }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const colors = accentClasses[accent];
 
   const scrollToExtras = () => {
     document.getElementById('personaliza-experiencia')?.scrollIntoView({
@@ -46,13 +63,13 @@ export function PackageCards({ items, labels }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.08 }}
-            className="bg-brand-carbon border border-brand-sand/20 hover:border-brand-wood transition-colors p-6 flex flex-col min-h-[360px]"
+            className={`bg-brand-carbon border border-brand-sand/20 ${colors.hoverBorder} transition-colors p-6 flex flex-col min-h-[360px]`}
           >
             <h3 className="text-xl font-bold tracking-wider uppercase text-brand-sand mb-2">
               {item.name}
             </h3>
             {item.subtitle && (
-              <p className="text-brand-wood text-sm font-bold uppercase tracking-wider mb-4">
+              <p className={`${colors.text} text-sm font-bold uppercase tracking-wider mb-4`}>
                 {item.subtitle}
               </p>
             )}
@@ -63,7 +80,7 @@ export function PackageCards({ items, labels }: Props) {
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="inline-flex items-center gap-2 text-brand-wood text-sm font-bold uppercase tracking-wider mb-5 self-start"
+              className={`inline-flex items-center gap-2 ${colors.text} text-sm font-bold uppercase tracking-wider mb-5 self-start`}
               aria-expanded={isOpen}
             >
               {isOpen ? labels.seeLess : labels.seeMore}
@@ -81,7 +98,7 @@ export function PackageCards({ items, labels }: Props) {
                   <p className="text-brand-sand/80 text-sm leading-relaxed mb-4">
                     {item.details}
                   </p>
-                  <p className="text-brand-wood text-xs font-bold uppercase tracking-wider mb-5">
+                  <p className={`${colors.text} text-xs font-bold uppercase tracking-wider mb-5`}>
                     {item.included}
                   </p>
                 </motion.div>
@@ -93,14 +110,14 @@ export function PackageCards({ items, labels }: Props) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-brand-wood hover:bg-brand-wood/80 text-brand-carbon font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm"
+                className={`inline-flex items-center justify-center ${colors.button} text-brand-carbon font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm`}
               >
                 {labels.book}
               </a>
               <button
                 type="button"
                 onClick={scrollToExtras}
-                className="inline-flex items-center justify-center border border-brand-sand/25 hover:border-brand-wood text-brand-sand hover:text-brand-wood font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm"
+                className={`inline-flex items-center justify-center border border-brand-sand/25 ${colors.outlineHover} text-brand-sand font-bold uppercase tracking-wider px-4 py-3 transition-colors text-sm`}
               >
                 {labels.customize}
               </button>
