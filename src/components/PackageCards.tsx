@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 interface PackageItem {
   name: string;
+  subtitle?: string;
   teaser: string;
   details: string;
   included: string;
@@ -47,9 +48,14 @@ export function PackageCards({ items, labels }: Props) {
             transition={{ delay: index * 0.08 }}
             className="bg-brand-carbon border border-brand-sand/20 hover:border-brand-wood transition-colors p-6 flex flex-col min-h-[360px]"
           >
-            <h3 className="text-xl font-bold tracking-wider uppercase text-brand-sand mb-4">
+            <h3 className="text-xl font-bold tracking-wider uppercase text-brand-sand mb-2">
               {item.name}
             </h3>
+            {item.subtitle && (
+              <p className="text-brand-wood text-sm font-bold uppercase tracking-wider mb-4">
+                {item.subtitle}
+              </p>
+            )}
             <p className="text-brand-sand/75 leading-relaxed mb-5">
               {item.teaser}
             </p>
@@ -75,7 +81,7 @@ export function PackageCards({ items, labels }: Props) {
                   <p className="text-brand-sand/80 text-sm leading-relaxed mb-4">
                     {item.details}
                   </p>
-                  <p className="text-brand-sand/60 text-xs font-bold uppercase tracking-wider mb-5">
+                  <p className="text-brand-wood text-xs font-bold uppercase tracking-wider mb-5">
                     {item.included}
                   </p>
                 </motion.div>
