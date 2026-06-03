@@ -72,7 +72,7 @@ export const content = {
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Tomás Pathenay takes you from your first wave to high-performance surfing.\n\nHe developed a strong passion for surfing from a young age and today represents the new generation of Costa Rica.\n\nHis surfing is more than technique. It’s the result of growing up in Playa Tamarindo, a family built around the ocean and years of real work.\n\nThat’s exactly what he brings to every lesson: precision, ocean reading and the ability to see what each person needs to take the next step."
+        bio: "Driven by a lifelong passion for the ocean, Tomás Pathenay is expanding his experience into the world of foil. Motivated by constant learning, adventure and time in the water, he brings his enthusiasm and commitment to every session, helping others discover this discipline in a safe and fun way."
       },
       classes: {
         title: "Surf Lessons",
@@ -253,7 +253,7 @@ export const content = {
           "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
           "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Tomás Pathenay te acompaña desde tu primera ola hasta el surf de alto rendimiento.\n\nDesarrolló una fuerte pasión por el surf desde muy chico y hoy representa a la nueva generación de Costa Rica.\n\nSu surf es más que técnica. Es el resultado de crecer en Playa Tamarindo, en una familia construida alrededor del océano y de años de trabajo real.\n\nEso es exactamente lo que trae a cada clase: precisión, lectura del océano y la capacidad de ver qué necesita cada persona para dar el siguiente paso."
+        bio: "Impulsado por una pasión de toda la vida por el mar, Tomás Pathenay está expandiendo su experiencia al mundo del foil. Motivado por el aprendizaje constante, la aventura y el tiempo en el agua, transmite su entusiasmo y compromiso en cada sesión, acompañando a otros a descubrir esta disciplina de forma segura y divertida."
       },
       classes: {
         title: "Clases de Surf",
