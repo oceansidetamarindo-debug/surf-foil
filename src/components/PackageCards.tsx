@@ -14,6 +14,7 @@ interface PackageItem {
 interface Props {
   items: PackageItem[];
   accent?: 'wood' | 'teal';
+  layout?: 'four' | 'threeCentered';
   labels: {
     seeMore: string;
     seeLess: string;
@@ -39,9 +40,12 @@ const accentClasses = {
   }
 };
 
-export function PackageCards({ items, labels, accent = 'wood' }: Props) {
+export function PackageCards({ items, labels, accent = 'wood', layout = 'four' }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const colors = accentClasses[accent];
+  const gridClass = layout === 'threeCentered'
+    ? 'grid md:grid-cols-2 xl:grid-cols-3 gap-5 max-w-5xl mx-auto'
+    : 'grid md:grid-cols-2 xl:grid-cols-4 gap-5';
 
   const scrollToExtras = () => {
     document.getElementById('personaliza-experiencia')?.scrollIntoView({
@@ -51,7 +55,7 @@ export function PackageCards({ items, labels, accent = 'wood' }: Props) {
   };
 
   return (
-    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
+    <div className={gridClass}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(item.whatsappMessage)}`;
