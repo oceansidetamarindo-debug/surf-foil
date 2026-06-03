@@ -5,40 +5,10 @@ import { Trophy } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { GalleryLightbox } from './GalleryLightbox';
 import { SurfForecastWidget } from './SurfForecastWidget';
+import { PackageCards } from './PackageCards';
 
 interface Props {
   language: Language;
-}
-
-function FoilIcon({ type, className = "" }: { type: string, className?: string }) {
-  const t = type.toLowerCase();
-  
-  if (t.includes('tabla') || t.includes('board')) {
-    return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 12C4 9 6 10 12 10C18 10 20 10 20 12C20 14 18 14 12 14C6 14 4 15 4 12Z" />
-      </svg>
-    );
-  }
-  
-  if (t.includes('foil') && !t.includes('completo') && !t.includes('setup')) {
-    return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="12" y1="6" x2="12" y2="18" />
-        <path d="M7 18L17 18L15 21L9 21Z" />
-        <line x1="10" y1="6" x2="14" y2="6" />
-      </svg>
-    );
-  }
-
-  // Complete Setup
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 8C4 5 6 6 12 6C18 6 20 6 20 8C20 10 18 10 12 10C6 10 4 11 4 8Z" />
-      <line x1="12" y1="10" x2="12" y2="18" />
-      <path d="M7 18L17 18L15 21L9 21Z" />
-    </svg>
-  );
 }
 
 export function FoilPage({ language }: Props) {
@@ -47,10 +17,10 @@ export function FoilPage({ language }: Props) {
   const seo = content[language].seo.alt;
 
   useSEO({
-    title: "Clases de Foil en Tamarindo | Foil & E-Foil Lessons Costa Rica",
+    title: "Clases de Foil en Tamarindo | Foil Lessons Costa Rica",
     description: language === 'es'
-      ? "Clases de foil surf y e-foil en Tamarindo. Sin experiencia previa. Equipos KT. Instructor con base en surf de alto rendimiento WSL."
-      : "Foil surf and e-foil lessons in Tamarindo, Costa Rica. No prior experience needed. KT equipment. WSL high-performance surf instructor."
+      ? "Clases de foil surf en Tamarindo. Sin experiencia previa. Equipos KT. Instructor con base en surf de alto rendimiento WSL."
+      : "Foil surf lessons in Tamarindo, Costa Rica. No prior experience needed. KT equipment. WSL high-performance surf instructor."
   });
 
   const galleryImages = [
@@ -125,96 +95,55 @@ export function FoilPage({ language }: Props) {
         </div>
       </section>
 
-      {/* Intro Section */}
-      <section className="py-10 md:py-12 px-4 bg-brand-teal/10 border-b border-brand-sand/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-lg md:text-xl text-brand-sand leading-relaxed font-medium">
-            {t.intro}
-          </p>
-        </div>
-      </section>
-
-      {/* Classes Section */}
+      {/* Foil Lessons Section */}
       <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.classes.title}</h2>
+            <h2 className="text-[clamp(1.6rem,7vw,2.25rem)] text-brand-sand mb-4 font-display uppercase tracking-wider sm:tracking-widest font-black">{t.packages.title}</h2>
+            <p className="text-lg text-brand-sand/70 max-w-3xl mx-auto">{t.packages.subtitle}</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {t.classes.items.map((item, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon border border-brand-sand/20 flex flex-col h-full"
-              >
-                <div className="p-8 border-b border-brand-sand/10 bg-brand-sand/5">
-                  <h3 className="text-2xl font-bold tracking-wider uppercase text-brand-sand mb-2">{item.type}</h3>
-                  <p className="text-brand-sand/70 text-sm uppercase tracking-widest mb-6">{item.subtitle}</p>
-                  <a
-                    href={`https://wa.me/1234567890?text=${encodeURIComponent(language === 'es' ? `Hola! Quiero consultar disponibilidad para ${item.type} en Ocean Side.` : `Hi! I want to check availability for ${item.type} at Ocean Side.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center bg-brand-teal hover:bg-brand-teal/80 text-brand-carbon text-sm font-bold uppercase tracking-wider px-5 py-3 mb-4 transition-colors"
-                  >
-                    {item.price}
-                  </a>
-                  {item.desc && <p className="text-brand-sand/80 italic">{item.desc}</p>}
-                </div>
-                {item.features && item.features.length > 0 && (
-                  <div className="p-8 flex-grow">
-                    <ul className="space-y-3">
-                      {item.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3 text-brand-sand/80">
-                          <svg className="w-5 h-5 text-brand-teal flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
+          <PackageCards items={t.packages.items} labels={t.packages.labels} />
         </div>
       </section>
 
       {/* Rentals Section */}
       <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
-            <p className="text-brand-sand/70 mb-4">{t.rentals.description}</p>
-            <div className="bg-brand-blue/10 border border-brand-blue/30 text-brand-blue p-4 text-sm inline-block font-bold tracking-wide">
-              {t.rentals.note}
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {t.rentals.items.map((item, index) => (
-              <motion.div 
-                key={index} 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-teal transition-colors flex flex-col items-center justify-center gap-4 group cursor-default"
-              >
-                <div className="w-16 h-16 border border-brand-sand/20 flex items-center justify-center group-hover:border-brand-teal transition-colors">
-                  <FoilIcon type={item.type} className="w-8 h-8 text-brand-sand group-hover:text-brand-teal transition-colors" />
-                </div>
-                <span className="font-bold tracking-wider uppercase text-lg text-brand-sand">{item.type}</span>
-              </motion.div>
-            ))}
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative min-h-[360px] overflow-hidden border border-brand-sand/20"
+            >
+              <img src="/gallery%202.jpg" alt={seo.equipment} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon/85 via-brand-carbon/20 to-transparent"></div>
+              <div className="absolute bottom-6 left-6 border border-brand-sand/30 bg-brand-carbon/70 px-5 py-3 backdrop-blur-sm">
+                <span className="font-display text-3xl font-black tracking-widest text-brand-sand">{t.rentals.logo}</span>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl text-brand-sand mb-5 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
+              <p className="text-brand-sand/75 mb-5 leading-relaxed">{t.rentals.description}</p>
+              <p className="text-brand-sand/75 mb-8 leading-relaxed">{t.rentals.note}</p>
+              <div className="flex flex-wrap gap-3">
+                {t.rentals.items.map((item) => (
+                  <span key={item.type} className="border border-brand-sand/20 px-4 py-2 text-sm font-bold uppercase tracking-wider text-brand-sand/85">
+                    {item.type}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Extras Section */}
-      <ExtrasSection language={language} />
+      <ExtrasSection language={language} variant="foil" />
 
       {/* Forecast Section */}
       <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">

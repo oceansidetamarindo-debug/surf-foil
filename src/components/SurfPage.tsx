@@ -11,36 +11,6 @@ interface Props {
   language: Language;
 }
 
-function BoardIcon({ type, className = "" }: { type: string, className?: string }) {
-  const t = type.toLowerCase();
-  
-  if (t.includes('short')) {
-    return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L10.5 6C9 10 9 16 10.5 20L12 22L13.5 20C15 16 15 10 13.5 6L12 2Z" />
-        <line x1="12" y1="2" x2="12" y2="22" strokeWidth="1" opacity="0.4" />
-      </svg>
-    );
-  }
-  
-  if (t.includes('long')) {
-    return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2C10 2 9 4 9 12C9 20 10 21.5 12 22C14 21.5 15 20 15 12C15 4 14 2 12 2Z" />
-        <line x1="12" y1="2" x2="12" y2="22" strokeWidth="1" opacity="0.4" />
-      </svg>
-    );
-  }
-
-  // Softboard
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2C9 2 8 6 8 12C8 18 9.5 21 12 22C14.5 21 16 18 16 12C16 6 15 2 12 2Z" />
-      <line x1="12" y1="2" x2="12" y2="22" strokeWidth="1" opacity="0.4" />
-    </svg>
-  );
-}
-
 export function SurfPage({ language }: Props) {
   const t = content[language].surf;
   const common = content[language].common;
@@ -137,7 +107,7 @@ export function SurfPage({ language }: Props) {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
           <p className="text-brand-sand/70 mb-12">{t.rentals.description}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center gap-3">
             {t.rentals.items.map((item, index) => (
               <motion.div 
                 key={index} 
@@ -145,12 +115,9 @@ export function SurfPage({ language }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-brand-carbon p-8 border border-brand-sand/20 hover:border-brand-wood transition-colors flex flex-col items-center justify-center gap-4 group cursor-default"
+                className="border border-brand-sand/20 px-5 py-3 text-brand-sand/85 font-bold tracking-wider uppercase text-sm"
               >
-                <div className="w-16 h-16 border border-brand-sand/20 flex items-center justify-center group-hover:border-brand-wood transition-colors">
-                  <BoardIcon type={item.type} className="w-8 h-8 text-brand-sand group-hover:text-brand-wood transition-colors" />
-                </div>
-                <span className="font-bold tracking-wider uppercase text-lg text-brand-sand">{item.type}</span>
+                {item.type}
               </motion.div>
             ))}
           </div>

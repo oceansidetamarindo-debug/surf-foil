@@ -1,15 +1,16 @@
 import { content, Language } from '../data/content';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { Baby, Camera, Flower2, Umbrella } from 'lucide-react';
+import { Baby, Camera, Umbrella, Waves } from 'lucide-react';
 
 interface Props {
   language: Language;
+  variant?: 'surf' | 'foil';
 }
 
-export function ExtrasSection({ language }: Props) {
+export function ExtrasSection({ language, variant = 'surf' }: Props) {
   const t = content[language].extras;
-  const services = t.items;
+  const services = variant === 'foil' ? t.foilItems : t.items;
   
   const [selectedExtras, setSelectedExtras] = useState<number[]>([]);
 
@@ -27,13 +28,12 @@ export function ExtrasSection({ language }: Props) {
     window.open(`https://wa.me/1234567890?text=${encodeURIComponent(message)}`, '_blank');
   };
 
-  const icons = [Flower2, Baby, Umbrella, Camera];
-  const serviceImages = [
-    "/masajes.jpg",
-    "/ni%C3%B1era.jpg",
-    "/beachacces.jpg",
-    "/gallery%204.jpg"
-  ];
+  const icons = variant === 'foil'
+    ? [Baby, Umbrella, Camera, Waves]
+    : [Baby, Umbrella, Camera];
+  const serviceImages = variant === 'foil'
+    ? ["/ni%C3%B1era.jpg", "/beachacces.jpg", "/gallery%204.jpg", "/foilhome.jpg"]
+    : ["/ni%C3%B1era.jpg", "/beachacces.jpg", "/gallery%204.jpg"];
 
   return (
     <section id="personaliza-experiencia" className="scroll-mt-24 py-20 px-4 border-b border-brand-sand/10">
