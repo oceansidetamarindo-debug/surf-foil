@@ -34,7 +34,7 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-carbon/90 backdrop-blur-md border-b border-brand-teal/20 shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-brand-sand border-b border-brand-carbon/10 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
         {/* Logo / Home Button */}
         <button 
@@ -45,7 +45,7 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
           <img 
             src="/logo.png" 
             alt={content[language].seo.alt.logo} 
-            className="h-14 w-32 sm:w-36 md:w-40 object-contain bg-brand-sand rounded-sm px-2 py-1 shadow-sm"
+            className="h-14 w-40 sm:w-48 md:w-56 object-contain"
           />
         </button>
 
@@ -55,7 +55,7 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
             <button 
               key={link.id || 'home'}
               onClick={() => handleNavClick(link.id as any)}
-              className={`px-3 py-2 rounded-md text-sm font-medium transition-colors uppercase tracking-wider ${branch === link.id && !link.isContact ? 'bg-white/10 text-brand-sand' : 'text-brand-sand/70 hover:bg-white/5 hover:text-brand-sand'}`}
+              className={`px-3 py-2 rounded-md text-sm font-bold transition-colors uppercase tracking-wider ${branch === link.id && !link.isContact ? 'bg-brand-carbon text-brand-sand' : 'text-brand-carbon/70 hover:bg-brand-carbon/10 hover:text-brand-carbon'}`}
             >
               {link.label}
             </button>
@@ -67,7 +67,7 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
           <LanguageSwitcher language={language} setLanguage={setLanguage} />
           
           <button 
-            className="lg:hidden text-brand-sand p-2"
+            className="lg:hidden text-brand-carbon p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -82,14 +82,14 @@ export function Navbar({ language, setLanguage, branch, setBranch }: Props) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="lg:hidden absolute top-20 left-0 right-0 bg-brand-carbon border-b border-brand-teal/20 shadow-lg"
+            className="lg:hidden absolute top-20 left-0 right-0 bg-brand-sand border-b border-brand-carbon/10 shadow-lg"
           >
             <div className="flex flex-col px-4 py-6 gap-4">
               {navLinks.map((link) => (
                 <button 
                   key={link.id || 'home'}
                   onClick={() => handleNavClick(link.id as any)}
-                  className={`text-left px-4 py-3 rounded-md text-lg font-medium transition-colors uppercase tracking-wider ${branch === link.id && !link.isContact ? 'bg-white/10 text-brand-sand' : 'text-brand-sand/70 hover:bg-white/5 hover:text-brand-sand'}`}
+                  className={`text-left px-4 py-3 rounded-md text-lg font-bold transition-colors uppercase tracking-wider ${branch === link.id && !link.isContact ? 'bg-brand-carbon text-brand-sand' : 'text-brand-carbon/75 hover:bg-brand-carbon/10 hover:text-brand-carbon'}`}
                 >
                   {link.label}
                 </button>
