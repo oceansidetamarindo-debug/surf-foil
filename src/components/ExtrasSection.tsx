@@ -47,6 +47,9 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
   const serviceImages = variant === 'foil'
     ? ["/ni%C3%B1era.jpg", "/beachacces.jpg", "/gallery%204.jpg", "/foilhome.jpg"]
     : ["/ni%C3%B1era.jpg", "/beachacces.jpg", "/gallery%204.jpg"];
+  const gridClass = services.length === 3
+    ? "grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12"
+    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12";
 
   return (
     <section id="personaliza-experiencia" className="scroll-mt-24 py-20 px-4 border-b border-brand-sand/10">
@@ -55,7 +58,7 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
           <h2 className="text-3xl md:text-4xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.title}</h2>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <div className={gridClass}>
           {services.map((item, index) => {
             const isSelected = selectedExtras.includes(index);
             const Icon = icons[index];

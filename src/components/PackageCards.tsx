@@ -14,7 +14,7 @@ interface PackageItem {
 interface Props {
   items: PackageItem[];
   accent?: 'wood' | 'teal';
-  layout?: 'four' | 'threeCentered';
+  layout?: 'four' | 'threeCentered' | 'twoCentered';
   labels: {
     seeMore: string;
     seeLess: string;
@@ -43,9 +43,11 @@ const accentClasses = {
 export function PackageCards({ items, labels, accent = 'wood', layout = 'four' }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const colors = accentClasses[accent];
-  const gridClass = layout === 'threeCentered'
-    ? 'grid md:grid-cols-2 xl:grid-cols-3 gap-5 max-w-5xl mx-auto'
-    : 'grid md:grid-cols-2 xl:grid-cols-4 gap-5';
+  const gridClass = {
+    four: 'grid md:grid-cols-2 xl:grid-cols-4 gap-5',
+    threeCentered: 'grid md:grid-cols-2 xl:grid-cols-3 gap-5 max-w-5xl mx-auto',
+    twoCentered: 'grid md:grid-cols-2 gap-5 max-w-4xl mx-auto'
+  }[layout];
 
   const scrollToExtras = () => {
     document.getElementById('personaliza-experiencia')?.scrollIntoView({

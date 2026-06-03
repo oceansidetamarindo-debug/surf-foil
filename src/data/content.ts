@@ -72,7 +72,7 @@ export const content = {
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Driven by a lifelong passion for the ocean, Tomás Pathenay is expanding his experience into the world of foil. Motivated by constant learning, adventure and time in the water, he brings his enthusiasm and commitment to every session, helping others discover this discipline in a safe and fun way."
+        bio: "Tomás Pathenay takes you from your first wave to high-performance surfing.\n\nHe developed a strong passion for surfing from a young age and today represents the new generation of Costa Rica.\n\nHis surfing is more than technique. It’s the result of growing up in Playa Tamarindo, a family built around the ocean and years of real work.\n\nThat’s exactly what he brings to every lesson: precision, ocean reading and the ability to see what each person needs to take to the next step."
       },
       classes: {
         title: "Surf Lessons",
@@ -142,7 +142,6 @@ export const content = {
           customize: "Customize"
         },
         items: [
-          { name: "Private Lesson", teaser: "Your first step into foil with a safe, progressive and personalized approach.", details: "Foil surf invites you to experience a new way of connecting with the ocean, where every movement becomes smooth and continuous. With a progressive and safe approach, you can feel that sensation of flying from your very first sessions, no prior experience needed.", included: "2 hours · lycra, helmet, insurance and personalized instruction included", whatsappMessage: "Hi! I want to book a Private Foil Lesson at Ocean Side." },
           { name: "First Flight", teaser: "A focused introductory foil session to understand the basics and start flying safely.", details: "We work step by step on balance, body position, water reading and confidence so your first foil experience feels clear, safe and exciting.", included: "2 hours · lycra, helmet, insurance and personalized instruction included", whatsappMessage: "Hi! I want to book First Flight at Ocean Side." },
           { name: "Ocean Side Take Off", teaser: "3 days of lessons + video analysis to fast-track your progress.", details: "A progression pack for riders who want to build consistency. We combine time in the water, video analysis and focused feedback so each session builds on the previous one.", included: "6 hours · lycra, helmet, insurance and videos included", whatsappMessage: "Hi! I want to book Ocean Side Take Off at Ocean Side." }
         ]
@@ -253,7 +252,7 @@ export const content = {
           "Competidor activo del WSL (World Surf League) — QS y Pro Junior",
           "Patrocinado por: Quiksilver · Fuwax · KT · Future Fins"
         ],
-        bio: "Impulsado por una pasión de toda la vida por el mar, Tomás Pathenay está expandiendo su experiencia al mundo del foil. Motivado por el aprendizaje constante, la aventura y el tiempo en el agua, transmite su entusiasmo y compromiso en cada sesión, acompañando a otros a descubrir esta disciplina de forma segura y divertida."
+        bio: "Tomás Pathenay te lleva desde tu primera ola hasta el surf de alto rendimiento.\n\nDesarrolló una fuerte pasión por el surf desde muy chico y hoy representa a la nueva generación de Costa Rica.\n\nSu surf es más que técnica. Es el resultado de crecer en Playa Tamarindo, en una familia construida alrededor del mar y de años de trabajo real.\n\nEso es exactamente lo que lleva a cada clase: precisión, lectura del océano y la capacidad de ver qué necesita cada persona para dar el siguiente paso."
       },
       classes: {
         title: "Clases de Surf",
@@ -323,7 +322,6 @@ export const content = {
           customize: "Mejorá tu experiencia"
         },
         items: [
-          { name: "Clase Privada", teaser: "Tu primer paso en foil con un enfoque seguro, progresivo y personalizado.", details: "El foil surf te invita a experimentar una nueva forma de conexión con el mar, donde cada movimiento se vuelve suave y continuo. Con un enfoque progresivo y seguro, vas a poder sentir esa sensación de \"volar\" desde tus primeras sesiones, sin necesidad de experiencia previa.", included: "2 horas · lycra, casco, seguro e instrucción personalizada incluidos", whatsappMessage: "Hola! Quiero reservar una Clase Privada de Foil en Ocean Side." },
           { name: "Primer Vuelo", teaser: "Una clase introductoria de foil para entender las bases y empezar a volar con seguridad.", details: "Trabajamos paso a paso el equilibrio, la postura, la lectura del agua y la confianza para que tu primera experiencia en foil sea clara, segura y emocionante.", included: "2 horas · lycra, casco, seguro e instrucción personalizada incluidos", whatsappMessage: "Hola! Quiero reservar Primer Vuelo en Ocean Side." },
           { name: "Ocean Side Take Off", teaser: "3 días de clases + video análisis para acelerar tu progreso.", details: "Un paquete de progresión para riders que quieren construir consistencia. Combinamos tiempo en el agua, video análisis y feedback enfocado para que cada sesión se apoye en la anterior.", included: "6 horas · lycra, casco, seguro y videos incluidos", whatsappMessage: "Hola! Quiero reservar Ocean Side Take Off en Ocean Side." }
         ]

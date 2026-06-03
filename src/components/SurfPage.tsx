@@ -27,7 +27,11 @@ export function SurfPage({ language }: Props) {
     { src: "/gallery%201.jpeg", alt: seo.equipment },
     { src: "/gallery%202.jpg", alt: seo.classes },
     { src: "/gallery%203.jpg", alt: seo.facilities },
-    { src: "/gallery%204.jpg", alt: seo.heroSurf }
+    { src: "/gallery%204.jpg", alt: seo.heroSurf },
+    { src: "/surfhome.jpeg", alt: seo.heroSurf },
+    { src: "/thomas-surf.jpg", alt: seo.instructor },
+    { src: "/instructor.jpg", alt: seo.instructor },
+    { src: "/foilhome.jpg", alt: seo.heroFoil }
   ];
 
   return (
@@ -104,22 +108,32 @@ export function SurfPage({ language }: Props) {
 
       {/* Rentals Section */}
       <section className="py-14 md:py-20 px-4 border-b border-brand-sand/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl text-brand-sand mb-4 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
-          <p className="text-brand-sand/70 mb-12">{t.rentals.description}</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {t.rentals.items.map((item, index) => (
-              <motion.div 
-                key={index} 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="border border-brand-sand/20 px-5 py-3 text-brand-sand/85 font-bold tracking-wider uppercase text-sm"
-              >
-                {item.type}
-              </motion.div>
-            ))}
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative min-h-[340px] overflow-hidden border border-brand-sand/20"
+            >
+              <img src="/gallery%201.jpeg" alt={seo.equipment} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon/85 via-brand-carbon/20 to-transparent"></div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl text-brand-sand mb-5 font-display uppercase tracking-widest font-black">{t.rentals.title}</h2>
+              <p className="text-brand-sand/75 mb-8 leading-relaxed">{t.rentals.description}</p>
+              <div className="flex flex-wrap gap-3">
+                {t.rentals.items.map((item) => (
+                  <span key={item.type} className="border border-brand-sand/20 px-4 py-2 text-sm font-bold uppercase tracking-wider text-brand-sand/85">
+                    {item.type}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
