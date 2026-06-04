@@ -120,9 +120,9 @@ export function FoilPage({ language }: Props) {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative min-h-[360px] overflow-hidden border border-brand-sand/20"
+              className="overflow-hidden"
             >
-              <img src="/kt-logo.jpg" alt={seo.equipment} className="absolute inset-0 w-full h-full object-cover" />
+              <img src="/kt-logo.jpg" alt={seo.equipment} className="block w-full h-auto" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
