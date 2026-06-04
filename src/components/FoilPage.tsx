@@ -6,6 +6,7 @@ import { useSEO } from '../hooks/useSEO';
 import { GalleryLightbox } from './GalleryLightbox';
 import { SurfForecastWidget } from './SurfForecastWidget';
 import { PackageCards } from './PackageCards';
+import { extraGalleryImages } from '../data/gallery';
 
 interface Props {
   language: Language;
@@ -31,7 +32,8 @@ export function FoilPage({ language }: Props) {
     { src: "/foilhome.jpg", alt: seo.heroFoil },
     { src: "/instructor.jpg", alt: seo.instructor },
     { src: "/surfhome.jpeg", alt: seo.heroSurf },
-    { src: "/thomas-surf.jpg", alt: seo.instructor }
+    { src: "/thomas-surf.jpg", alt: seo.instructor },
+    ...extraGalleryImages.map((src) => ({ src, alt: seo.equipment }))
   ];
 
   return (
@@ -159,7 +161,11 @@ export function FoilPage({ language }: Props) {
       {/* Gallery */}
       <section className="py-14 md:py-20 px-4 max-w-6xl mx-auto">
         <h2 className="text-[clamp(1.6rem,7vw,2rem)] text-brand-sand mb-10 md:mb-12 text-center font-display uppercase tracking-wider sm:tracking-widest font-black">{common.gallery}</h2>
-        <GalleryLightbox images={galleryImages} />
+        <GalleryLightbox
+          images={galleryImages}
+          showMoreLabel={common.galleryShowMore}
+          showLessLabel={common.galleryShowLess}
+        />
       </section>
     </div>
   );

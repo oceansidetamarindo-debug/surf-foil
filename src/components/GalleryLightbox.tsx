@@ -9,26 +9,42 @@ interface GalleryImage {
 
 interface Props {
   images: GalleryImage[];
+  initialVisibleCount?: number;
+  showMoreLabel?: string;
+  showLessLabel?: string;
 }
 
-export function GalleryLightbox({ images }: Props) {
+export function GalleryLightbox({
+  images,
+  initialVisibleCount = 4,
+  showMoreLabel = "See more",
+  showLessLabel = "See less"
+}: Props) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const activeImage = activeIndex === null ? null : images[activeIndex];
+  const displayedImages = isExpanded ? images : images.slice(0, initialVisibleCount);
+  const activeImage = activeIndex === null ? null : displayedImages[activeIndex];
+  const hasMoreImages = images.length > initialVisibleCount;
 
   const showPrevious = () => {
     if (activeIndex === null) return;
-    setActiveIndex((activeIndex - 1 + images.length) % images.length);
+    setActiveIndex((activeIndex - 1 + displayedImages.length) % displayedImages.length);
   };
 
   const showNext = () => {
     if (activeIndex === null) return;
-    setActiveIndex((activeIndex + 1) % images.length);
+    setActiveIndex((activeIndex + 1) % displayedImages.length);
+  };
+
+  const toggleExpanded = () => {
+    setIsExpanded((current) => !current);
+    setActiveIndex(null);
   };
 
   return (
     <>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        {images.map((img, index) => (
+        {displayedImages.map((img, index) => (
           <motion.button
             type="button"
             key={img.src}
@@ -47,6 +63,18 @@ export function GalleryLightbox({ images }: Props) {
           </motion.button>
         ))}
       </div>
+
+      {hasMoreImages && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={toggleExpanded}
+            className="inline-flex items-center justify-center border border-brand-sand/25 px-8 py-3 text-sm font-bold uppercase tracking-wider text-brand-sand hover:border-brand-wood hover:text-brand-wood transition-colors"
+          >
+            {isExpanded ? showLessLabel : showMoreLabel}
+          </button>
+        </div>
+      )}
 
       <AnimatePresence>
         {activeImage && (

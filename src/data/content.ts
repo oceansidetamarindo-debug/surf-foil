@@ -164,6 +164,8 @@ export const content = {
     },
     common: {
       gallery: "Gallery",
+      galleryShowMore: "See more",
+      galleryShowLess: "See less",
       bookNow: "Book Now via WhatsApp",
       back: "Back to Home",
       followUs: "Follow Us",
@@ -344,6 +346,8 @@ export const content = {
     },
     common: {
       gallery: "Galería",
+      galleryShowMore: "Ver más",
+      galleryShowLess: "Ver menos",
       bookNow: "Reserva por WhatsApp",
       back: "Volver al Inicio",
       followUs: "Síguenos",
