@@ -118,13 +118,9 @@ export function FoilPage({ language }: Props) {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative min-h-[360px] overflow-hidden border border-brand-sand/20"
+              className="relative min-h-[360px] overflow-hidden border border-brand-sand/20 bg-white p-8 flex items-center justify-center"
             >
-              <img src="/gallery%202.jpg" alt={seo.equipment} className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon/85 via-brand-carbon/20 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 border border-brand-sand/30 bg-brand-carbon/70 px-5 py-3 backdrop-blur-sm">
-                <span className="font-display text-3xl font-black tracking-widest text-brand-sand">{t.rentals.logo}</span>
-              </div>
+              <img src="/kt-logo.jpg" alt={seo.equipment} className="max-h-[300px] w-full object-contain" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
