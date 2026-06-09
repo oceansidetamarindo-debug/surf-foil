@@ -23,7 +23,7 @@ interface Props {
   };
 }
 
-const whatsappNumber = '1234567890';
+const whatsappNumber = '50671961637';
 
 const accentClasses = {
   wood: {

@@ -51,7 +51,7 @@ export function Footer({ language, setBranch }: Props) {
             ></iframe>
           </div>
           <a 
-            href="https://wa.me/1234567890" 
+            href="https://wa.me/50671961637" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold uppercase tracking-wider py-3 px-4 transition-colors"
@@ -65,7 +65,7 @@ export function Footer({ language, setBranch }: Props) {
           <h3 className="text-xl font-display uppercase tracking-widest font-black mb-4">{t.socialTitle}</h3>
           <div className="flex gap-4">
             <a 
-              href="https://instagram.com/tomaspathenay1" 
+              href="https://www.instagram.com/ocean_side_tamarindo" 
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 border border-brand-sand/20 hover:border-brand-wood hover:bg-brand-wood flex items-center justify-center transition-all group"
@@ -74,7 +74,7 @@ export function Footer({ language, setBranch }: Props) {
               <Instagram className="w-6 h-6 text-brand-sand/70 group-hover:text-brand-carbon transition-colors" />
             </a>
             <a 
-              href="https://wa.me/1234567890" 
+              href="https://wa.me/50671961637" 
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 border border-brand-sand/20 hover:border-[#25D366] hover:bg-[#25D366] flex items-center justify-center transition-all group"

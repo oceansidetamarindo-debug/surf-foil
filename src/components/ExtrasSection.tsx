@@ -38,7 +38,7 @@ export function ExtrasSection({ language, variant = 'surf' }: Props) {
     const message = language === 'es'
       ? `Hola! Me gustaría consultar por un paquete con estos extras: ${selectedNames || 'Personaliza tu experiencia'}`
       : `Hi! I would like to ask about a package with these extras: ${selectedNames || 'Customize my experience'}`;
-    window.open(`https://wa.me/1234567890?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/50671961637?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const icons = variant === 'foil'

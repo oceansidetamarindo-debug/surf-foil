@@ -1,5 +1,5 @@
 export function WhatsAppButton() {
-  const phoneNumber = "1234567890"; // Replace with actual number
+  const phoneNumber = "50671961637";
   const message = "Hola! Me gustaría obtener más información."; // Default message
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
