@@ -44,9 +44,13 @@ const branchToPath = (branch: Branch) => {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('es');
-  const [branch, setBranchState] = useState<Branch>(() => pathToBranch(window.location.pathname));
+  const [branch, setBranchState] = useState<Branch>(null);
 
   useEffect(() => {
+    if (window.location.pathname !== '/') {
+      window.history.replaceState({}, '', '/');
+    }
+
     const handlePopState = () => setBranchState(pathToBranch(window.location.pathname));
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);

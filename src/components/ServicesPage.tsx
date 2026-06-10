@@ -21,11 +21,11 @@ export function ServicesPage({ language }: Props) {
   const serviceImages = [
     "/masajes.jpg",
     "/ni%C3%B1era.jpg",
-    "/gallery%203.jpg",
+    "/cocktails.jpg",
     "/lockers.jpg",
     "/beachacces.jpg",
     "/gallery%204.jpg",
-    "/surfhome.jpeg"
+    "/yoga.png"
   ];
 
   return (

@@ -67,8 +67,8 @@ export const content = {
       instructor: {
         name: "Tomás Pathenay Olivari",
         badges: [
-          "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
-          "Latin American Champion Sub-18 · 2024",
+          "Costa Rican National Champion U-18 · 2024 and reigning champion 2026",
+          "Latin American Champion U-18 · 2024",
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
@@ -78,8 +78,8 @@ export const content = {
         title: "Surf Lessons",
         description: "From your first wave to competition maneuvers. Every lesson, one step closer to the surfer you want to be.",
         items: [
-          { type: "PRIVATE LESSON", subtitle: "1 on 1 · dedicated instructor", price: "Check availability", desc: "From your first wave to competition maneuvers. Every class, one step closer to the surfer you want to be. You can have your own private lesson with a 100% personalized approach - 1 on 1. The fastest way to progress based on your level and goals.", features: ["2-hour lesson", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "100% personalized attention"] },
-          { type: "GROUP LESSON", subtitle: "From 3 people", price: "Check availability", desc: "Learn in a group and share the process with other surfers. An ideal option to progress together, get motivated and enjoy the water as a team, in a dynamic and fun environment.", features: ["2-hour lesson", "Board included", "Lycra included", "Insurance", "Pre-surf theory on land", "+4 people: an extra instructor is added"] }
+          { type: "PRIVATE LESSON", subtitle: "1 on 1 · dedicated instructor", price: "Check availability", desc: "From your first wave to competition maneuvers. Every class, one step closer to the surfer you want to be. You can have your own private lesson with a 100% personalized approach - 1 on 1. The fastest way to progress based on your level and goals.", features: ["2-hour lesson", "Board included", "Lycra included", "Pre-surf theory on land", "100% personalized attention"] },
+          { type: "GROUP LESSON", subtitle: "From 3 people", price: "Check availability", desc: "Learn in a group and share the process with other surfers. An ideal option to progress together, get motivated and enjoy the water as a team, in a dynamic and fun environment.", features: ["2-hour lesson", "Board included", "Lycra included", "Pre-surf theory on land", "+4 people: an extra instructor is added"] }
         ]
       },
       rentals: {
@@ -121,8 +121,8 @@ export const content = {
       instructor: {
         name: "Tomás Pathenay Olivari",
         badges: [
-          "Costa Rican National Champion Sub-18 · 2024 and reigning champion 2026",
-          "Latin American Champion Sub-18 · 2024",
+          "Costa Rican National Champion U-18 · 2024 and reigning champion 2026",
+          "Latin American Champion U-18 · 2024",
           "Active WSL Competitor (World Surf League) — QS and Pro Junior",
           "Sponsored by: Quiksilver · Fuwax · KT · Future Fins"
         ],
@@ -142,8 +142,8 @@ export const content = {
           customize: "Customize"
         },
         items: [
-          { name: "First Flight", teaser: "A focused introductory foil session to understand the basics and start flying safely.", details: "We work step by step on balance, body position, water reading and confidence so your first foil experience feels clear, safe and exciting.", included: "2 hours · lycra, helmet, insurance and personalized instruction included", whatsappMessage: "Hi! I want to book First Flight at Ocean Side." },
-          { name: "Ocean Side Take Off", teaser: "3 days of lessons + video analysis to fast-track your progress.", details: "A progression pack for riders who want to build consistency. We combine time in the water, video analysis and focused feedback so each session builds on the previous one.", included: "6 hours · lycra, helmet, insurance and videos included", whatsappMessage: "Hi! I want to book Ocean Side Take Off at Ocean Side." }
+          { name: "First Flight", teaser: "A focused introductory foil session to understand the basics and start flying safely.", details: "We work step by step on balance, body position, water reading and confidence so your first foil experience feels clear, safe and exciting.", included: "2 hours · lycra, helmet and personalized instruction included", whatsappMessage: "Hi! I want to book First Flight at Ocean Side." },
+          { name: "Ocean Side Take Off", teaser: "3 days of lessons + video analysis to fast-track your progress.", details: "A progression pack for riders who want to build consistency. We combine time in the water, video analysis and focused feedback so each session builds on the previous one.", included: "6 hours · lycra, helmet and videos included", whatsappMessage: "Hi! I want to book Ocean Side Take Off at Ocean Side." }
         ]
       },
       rentals: {
@@ -260,8 +260,8 @@ export const content = {
         title: "Clases de Surf",
         description: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser.",
         items: [
-          { type: "CLASE PERSONALIZADA", subtitle: "1 a 1 · instructor dedicado", price: "Consultar disponibilidad", desc: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser. Podés tener tu clase privada con un enfoque 100% personalizado, 1 a 1. La forma más rápida de progresar según tu nivel y objetivos.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "Atención 100% personalizada"] },
-          { type: "CLASE GRUPAL", subtitle: "A partir de 3 personas", price: "Consultar disponibilidad", desc: "Aprendé en grupo y compartí el proceso con otros surfers. Una opción ideal para progresar juntos, motivarse y disfrutar el agua en equipo, en un ambiente dinámico y divertido.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Seguro", "Guía teórica previa en tierra", "+4 personas: se agrega un instructor"] }
+          { type: "CLASE PERSONALIZADA", subtitle: "1 a 1 · instructor dedicado", price: "Consultar disponibilidad", desc: "Desde tu primera ola hasta maniobras de competencia. Cada clase, un paso más cerca del surfer que querés ser. Podés tener tu clase privada con un enfoque 100% personalizado, 1 a 1. La forma más rápida de progresar según tu nivel y objetivos.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Guía teórica previa en tierra", "Atención 100% personalizada"] },
+          { type: "CLASE GRUPAL", subtitle: "A partir de 3 personas", price: "Consultar disponibilidad", desc: "Aprendé en grupo y compartí el proceso con otros surfers. Una opción ideal para progresar juntos, motivarse y disfrutar el agua en equipo, en un ambiente dinámico y divertido.", features: ["2 horas de clase", "Tabla incluida", "Lycra incluida", "Guía teórica previa en tierra", "+4 personas: se agrega un instructor"] }
         ]
       },
       rentals: {
@@ -324,8 +324,8 @@ export const content = {
           customize: "Mejorá tu experiencia"
         },
         items: [
-          { name: "Primer Vuelo", teaser: "Una clase introductoria de foil para entender las bases y empezar a volar con seguridad.", details: "Trabajamos paso a paso el equilibrio, la postura, la lectura del agua y la confianza para que tu primera experiencia en foil sea clara, segura y emocionante.", included: "2 horas · lycra, casco, seguro e instrucción personalizada incluidos", whatsappMessage: "Hola! Quiero reservar Primer Vuelo en Ocean Side." },
-          { name: "Ocean Side Take Off", teaser: "3 días de clases + video análisis para acelerar tu progreso.", details: "Un paquete de progresión para riders que quieren construir consistencia. Combinamos tiempo en el agua, video análisis y feedback enfocado para que cada sesión se apoye en la anterior.", included: "6 horas · lycra, casco, seguro y videos incluidos", whatsappMessage: "Hola! Quiero reservar Ocean Side Take Off en Ocean Side." }
+          { name: "Primer Vuelo", teaser: "Una clase introductoria de foil para entender las bases y empezar a volar con seguridad.", details: "Trabajamos paso a paso el equilibrio, la postura, la lectura del agua y la confianza para que tu primera experiencia en foil sea clara, segura y emocionante.", included: "2 horas · lycra, casco e instrucción personalizada incluidos", whatsappMessage: "Hola! Quiero reservar Primer Vuelo en Ocean Side." },
+          { name: "Ocean Side Take Off", teaser: "3 días de clases + video análisis para acelerar tu progreso.", details: "Un paquete de progresión para riders que quieren construir consistencia. Combinamos tiempo en el agua, video análisis y feedback enfocado para que cada sesión se apoye en la anterior.", included: "6 horas · lycra, casco y videos incluidos", whatsappMessage: "Hola! Quiero reservar Ocean Side Take Off en Ocean Side." }
         ]
       },
       rentals: {
